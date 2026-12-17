@@ -69,6 +69,8 @@ def observed_windows(df: pd.DataFrame, rules) -> list:
             item["peak_date"] = daily.idxmax()
             item["peak_posts"] = int(daily.max())
             hot = daily[daily >= max(2, 0.25 * daily.max())]
+            if hot.empty:  # 每天最多 1 篇：推定期間退回高峰日
+                hot = daily[daily == daily.max()]
             item["observed_start"], item["observed_end"] = hot.index.min(), hot.index.max()
         out.append(item)
     return out

@@ -1,0 +1,203 @@
+{
+ "date": "2026-12-18",
+ "sample": 200,
+ "tagged_checked": 100,
+ "precision": 0.878,
+ "untagged_checked": 100,
+ "missed": 8,
+ "miss_rate": 0.083,
+ "unsure": 6,
+ "errors": [
+  {
+   "title": "[情報] 昨日2025亞洲盃資格賽第三階段進場人數",
+   "board": "basketballTW",
+   "date": "2025-02-21",
+   "got": "wbcq_2025",
+   "issue": "誤標",
+   "should_be": "none",
+   "fix": "basketballTW 的 FIBA 亞洲盃資格賽被 wbcq_2025 的「資格賽」(* 看板) 命中。把「資格賽」從 * 規則移除，改為 'WBC ?資格賽|經典賽資格賽|WBCQ'，或把「資格賽」移到 Baseball/MLB 規則。"
+  },
+  {
+   "title": "[新聞] 雲豹簽下蓋比當第四洋將　鎖定歸化台灣隊",
+   "board": "basketballTW",
+   "date": "2026-10-01",
+   "got": "asian_games_2026",
+   "issue": "誤標",
+   "should_be": "none",
+   "fix": "雲豹簽洋將、談歸化，非亞運內容。asian_games_2026 第二條規則的「台灣隊|國家隊」太泛；從 basketballTW 等看板移除這兩詞，只保留「中華隊|金牌|銀牌|銅牌|奪牌」，或改成 '(中華|台灣)(男籃|女籃|隊).{0,12}(vs|VS|對|戰)'。"
+  },
+  {
+   "title": "[新聞] WCY-「大谷已經不可怕了！」韓媒憂：道奇奪冠陷危機",
+   "board": "Baseball",
+   "date": "2026-10-13",
+   "got": "cpbl_ts_2026",
+   "issue": "誤標",
+   "should_be": "none",
+   "fix": "談道奇 MLB 季後賽奪冠機率（10/13 尚未進世界大賽窗口），被 cpbl_ts_2026 的「奪冠」命中。cpbl_ts 的「奪冠|封王|總冠軍|冠軍賽」改為需搭配中職隊名：'台灣大賽|(兄弟|中信|樂天|桃猿|統一|獅|富邦|悍將|味全|龍|台鋼|雄鷹).{0,10}(封王|奪冠|總冠軍|冠軍賽)'。"
+  },
+  {
+   "title": "[新聞] U15亞洲盃》讚台灣隊投手水準高 日本隊",
+   "board": "Baseball",
+   "date": "2025-08-18",
+   "got": "fiba_asia_2025",
+   "issue": "誤標",
+   "should_be": "none",
+   "fix": "棒球 U15 亞洲盃被 fiba_asia_2025 的「亞洲盃」(* 看板) 命中。把「亞洲盃|亞洲杯|asia ?cup」從 * 移到 basketballTW/NBA，或在 * 只保留 'FIBA|男籃亞洲盃|亞洲盃男籃'。"
+  },
+  {
+   "title": "[花邊] Fox西區冠軍賽G7賽後訪問 by NBC",
+   "board": "NBA",
+   "date": "2026-06-02",
+   "got": "nba_finals_2026",
+   "issue": "誤標",
+   "should_be": "none",
+   "fix": "西區冠軍賽 G7（分區決賽），非總冠軍賽。nba_finals_2026 的「冠軍賽」改為 '(?<![東西]區)冠軍賽' 或直接改用「總冠軍賽|總決賽」；pre_days 2 窗口會吃到分區決賽，G[1-7] 應只在 start 後生效或改為 'Finals ?G[1-7]|總冠軍.{0,4}G[1-7]'。"
+  },
+  {
+   "title": "[LIVE] KBO PO G4 三星獅 VS 起亞虎@光州",
+   "board": "Baseball",
+   "date": "2026-10-30",
+   "got": "ws_2026",
+   "issue": "誤標",
+   "should_be": "none",
+   "fix": "KBO 季後賽 PO G4 被 ws_2026 的 G[1-7] 命中。ws 規則的 'G[1-7]\\b' 移除，或改為 '(WS|世界大賽|World Series) ?G[1-7]'；Baseball 看板上至少不要單用 G[1-7]。"
+  },
+  {
+   "title": "[新聞] U15亞洲盃／對日本演出猛打賞！香港開路",
+   "board": "Baseball",
+   "date": "2025-08-20",
+   "got": "fiba_asia_2025",
+   "issue": "誤標",
+   "should_be": "none",
+   "fix": "棒球 U15 亞洲盃（香港）被 fiba_asia_2025「亞洲盃」命中，同第 56 列。同上：「亞洲盃」不要放 * 看板。"
+  },
+  {
+   "title": "[情報] 馬雷G7社群平台累積20億次觀看 史上最高",
+   "board": "NBA",
+   "date": "2026-06-02",
+   "got": "nba_finals_2026",
+   "issue": "誤標",
+   "should_be": "none",
+   "fix": "6/2 的 G7 是分區決賽（總冠軍賽尚未開打），被 nba_finals_2026 的 G7 命中。同第 73 列：G[1-7] 需搭配 Finals/總冠軍，或 pre_days 期間不吃 G[1-7]。"
+  },
+  {
+   "title": "[分享] 本季中職六隊主場大巨蛋賽事時程表",
+   "board": "Baseball",
+   "date": "2025-02-28",
+   "got": "wbcq_2025",
+   "issue": "誤標",
+   "should_be": "none",
+   "fix": "中職例行賽大巨蛋賽程表，被 wbcq_2025 的「大巨蛋」(post 5 天) 命中。從 wbcq_2025 的 Baseball/MLB 規則移除「大巨蛋」，或 post_days 改為 1。"
+  },
+  {
+   "title": "[新聞] 2026新北富邦U12棒球賽落幕！福林國小力克強敵奪冠抱走8萬獎",
+   "board": "Baseball",
+   "date": "2026-10-17",
+   "got": "cpbl_ts_2026",
+   "issue": "誤標",
+   "should_be": "none",
+   "fix": "U12 少棒賽奪冠，被 cpbl_ts_2026「奪冠」命中。同第 49 列：奪冠/封王需搭配中職隊名。"
+  },
+  {
+   "title": "Re: [新聞] 聯盟公布2025年完整賽程！大巨蛋賽事增至",
+   "board": "Baseball",
+   "date": "2025-02-28",
+   "got": "wbcq_2025",
+   "issue": "誤標",
+   "should_be": "none",
+   "fix": "中職公布全年賽程（大巨蛋場次），被 wbcq_2025「大巨蛋」命中。同第 122 列：移除「大巨蛋」。"
+  },
+  {
+   "title": "[分享] 上次兩聯盟冠軍賽客隊都2-0",
+   "board": "Baseball",
+   "date": "2025-10-15",
+   "got": "cpbl_ts_2025",
+   "issue": "誤標",
+   "should_be": "none",
+   "fix": "「兩聯盟冠軍賽」是 MLB ALCS/NLCS，被 cpbl_ts_2025「冠軍賽」命中。同第 49 列：「冠軍賽」需搭配中職隊名，或排除 '聯盟冠軍賽|ALCS|NLCS'。"
+  },
+  {
+   "title": "[新聞] 辛納拉出大滿貫19連勝 知名教練：只有艾",
+   "board": "Tennis",
+   "date": "2025-06-05",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "rg_2025",
+   "fix": "法網期間 Sinner（辛納）大滿貫 19 連勝，標題沒寫「法網」。rg 等四大賽在 Tennis 看板加一條：'大滿貫|Grand ?Slam'（只在該賽事窗口、Tennis 看板）。"
+  },
+  {
+   "title": "[問題] 所以預賽討論的一三壘問題是不是又出現了",
+   "board": "Baseball",
+   "date": "2024-11-21",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "premier12_2024",
+   "fix": "12強期間討論中華隊預賽守備問題。premier12_2024 的 Baseball/MLB 規則加「預賽|複賽|超級循環」。"
+  },
+  {
+   "title": "[新聞] 人會長大！曾峻岳走出陰影霸氣關門",
+   "board": "Baseball",
+   "date": "2026-03-08",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "wbc_2026",
+   "fix": "WBC 期間曾峻岳關門（國家隊），標題只有人名。wbc_2026 的 Baseball/MLB 規則比照 12強 加國家隊核心人名，如 '曾豪駒|曾峻岳|古林睿煬|陳傑憲|林家正|徐若熙'。"
+  },
+  {
+   "title": "[討論] 大谷算是撿到冠軍嗎?",
+   "board": "Baseball",
+   "date": "2025-11-02",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "ws_2025",
+   "fix": "世界大賽 G7（11/1）後隔天談大谷是否撿到冠軍。ws_2025 加 '(道奇|藍鳥|大谷|山本).{0,15}(冠軍|奪冠|封王)'；注意同 priority 時 cpbl_ts 開始較早會搶走「封王」，ws 需設 priority 1.5 或讓 cpbl_ts 冠軍詞需中職隊名。"
+  },
+  {
+   "title": "Re: [問題] 拚戰球員去東京會搭商務艙嗎 (中職副秘書長發文)",
+   "board": "Baseball",
+   "date": "2024-11-18",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "premier12_2024",
+   "fix": "12強期間「去東京」指晉級東京巨蛋複賽。premier12_2024 Baseball/MLB 規則加「東京」（取代只有「東京巨蛋」）。"
+  },
+  {
+   "title": "[新聞] 中信兄弟6局上沒得分「很傷」　平野惠一",
+   "board": "Baseball",
+   "date": "2025-10-26",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "cpbl_ts_2025",
+   "fix": "台灣大賽期間中信兄弟賽後新聞（平野惠一），標題無賽事名。可在 cpbl_ts Baseball 規則加 '(兄弟|中信|樂天|桃猿|統一|富邦|味全|台鋼).{0,6}(G[1-7]|第[一二三四五六七]戰)'；純人名賽後文屬標題規則的極限，可接受。"
+  },
+  {
+   "title": "[新聞] 央聯救援王馬丁尼茲生涯最速161　扛古巴",
+   "board": "Baseball",
+   "date": "2024-11-10",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "premier12_2024",
+   "fix": "12強開幕日古巴國家隊投手（馬丁尼茲扛古巴）。premier12_2024 Baseball/MLB 規則比照 WBC 加參賽國名：'古巴|委內瑞拉|多明尼加|波多黎各|墨西哥|韓國隊|日本隊|美國隊|澳洲隊|荷蘭隊'。"
+  },
+  {
+   "title": "Re: [新聞] 突然換投「不公平」 日媒賽後直球對決曾總",
+   "board": "Baseball",
+   "date": "2024-11-23",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "premier12_2024",
+   "fix": "12強期間日媒追問曾豪駒換投。premier12_2024 Baseball 規則加「曾總」（曾豪駒暱稱）。"
+  }
+ ],
+ "rule_changes": [
+  "fiba_asia_2025：「亞洲盃|亞洲杯|asia ?cup」從 \"*\" 移到 [\"basketballTW\",\"NBA\"]，\"*\" 只留 'FIBA|男籃亞洲盃|亞洲盃男籃'（避免棒球 U15 亞洲盃）。",
+  "wbcq_2025：「資格賽」從 \"*\" 改為 'WBC ?資格賽|經典賽資格賽|WBCQ'；Baseball/MLB 規則移除「大巨蛋」（或 post_days 設 1）。",
+  "cpbl_ts_2025/2026：「總冠軍|冠軍賽|封王|奪冠」改為需搭配中職隊名，例如 '台灣大賽|(兄弟|中信|樂天|桃猿|統一|獅|富邦|悍將|味全|龍|台鋼|雄鷹).{0,10}(封王|奪冠|總冠軍|冠軍賽)'，避免 MLB 季後賽、少棒賽、ALCS/NLCS 誤標。",
+  "ws_2025/2026：移除單獨的 'G[1-7]\\b'，改 '(WS|世界大賽|World Series) ?G[1-7]'；加 '(道奇|藍鳥|大谷|山本).{0,15}(冠軍|奪冠|封王)'；並處理與 cpbl_ts 同 priority 時 cpbl_ts 開始較早而搶標的問題（ws 改 priority 1 或依上一條收緊 cpbl_ts）。",
+  "nba_finals_2026（2025 同理）：「冠軍賽」改 '總冠軍賽|總決賽|(?<![東西]區)冠軍賽'，G[1-7] 改 '(Finals|總冠軍).{0,4}G[1-7]'，避免分區決賽 G7 被標。",
+  "asian_games_2026：第二條規則移除「台灣隊|國家隊」（至少從 basketballTW），保留「中華隊|金牌|銀牌|銅牌|奪牌」。",
+  "premier12_2024：Baseball/MLB 規則加「東京|曾總|預賽|複賽|超級循環」與參賽國名「古巴|委內瑞拉|多明尼加|波多黎各|墨西哥|韓國隊|日本隊|美國隊|澳洲隊|荷蘭隊」。",
+  "wbc_2026：Baseball/MLB 規則比照 12強 加國家隊核心人名（曾豪駒|曾峻岳|古林睿煬|陳傑憲|林家正|徐若熙 等）；可考慮 pre_days 加長到 14–21 天以涵蓋 2 月集訓期 WBC 討論（如 2/12、2/13 的 WBC 文目前在窗口外）。",
+  "四大滿貫（rg/wimbledon/uso/ao）：Tennis 看板加一條 '大滿貫|Grand ?Slam'，只在該賽事窗口生效。"
+ ]
+}

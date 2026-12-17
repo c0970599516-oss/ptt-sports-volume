@@ -21,7 +21,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import (BASE_URL, CACHE_DIR, DATA_DIR, DEFAULT_DELAY, DEFAULT_JITTER,  # noqa: E402
-                    PROCESSED_DIR, ROOT, ts_to_local)
+                    LOG_DIR, PROCESSED_DIR, ROOT, ts_to_local)
 from fetcher import FetchError, PoliteFetcher  # noqa: E402
 from parse import nrec_from_counts, parse_article  # noqa: E402
 import json  # noqa: E402
@@ -43,6 +43,7 @@ def main():
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--delay", type=float, default=DEFAULT_DELAY)
     ap.add_argument("--jitter", type=float, default=DEFAULT_JITTER)
+    ap.add_argument("--offline", action="store_true", help="只讀快取、絕不連網（重產報告用）")
     args = ap.parse_args()
 
     plan = json.loads((DATA_DIR / "plan.json").read_text(encoding="utf-8"))
@@ -60,7 +61,10 @@ def main():
         row = {"board": r["board"], "aid": r["aid"], "url": url, "title": r["title"],
                "ours_time": r["datetime"], "ours_nrec": int(r["nrec"]), "index_fetched_at": None}
         try:
-            a = f.fetch_parsed(url, cache, parse_article)
+            if args.offline:
+                a = json.loads(cache.read_text(encoding="utf-8")) if cache.exists() else {"ok": False, "reason": "離線模式且無快取"}
+            else:
+                a = f.fetch_parsed(url, cache, parse_article)
         except FetchError as ex:
             a = {"ok": False, "reason": str(ex)}
         if not a.get("ok"):
@@ -73,14 +77,20 @@ def main():
             row.update({
                 "web_time": ts_to_local(web_ts).strftime("%Y-%m-%d %H:%M:%S") if web_ts else a.get("time_raw"),
                 "time_diff_sec": dt_diff,
-                "time_result": "一致" if dt_diff is not None and dt_diff <= 60 else "不一致",
+                # 文章頁沒有「時間」欄（例如 NBA 板自動產生的 [BOX ] 戰報）→ 無從比對，不算不一致
+                "time_result": "無法核對" if dt_diff is None else ("一致" if dt_diff <= 60 else "不一致"),
                 "web_push": a["push"], "web_boo": a["boo"], "web_arrow": a["arrow"], "web_nrec": web_nrec,
                 "nrec_result": judge_nrec(int(r["nrec"]), web_nrec, a["push"], a["boo"]),
-                "note": "" if web_ts else "文章頁沒有時間欄（可能是轉錄或編輯過標頭）",
+                "note": "" if web_ts else "文章頁沒有時間欄（自動產生的戰報或編輯過標頭）",
             })
         rows.append(row)
         print(f"  {r['board']:<13} {r['aid']}  時間:{row['time_result']}  推噓:{row['nrec_result']}")
-    s = f.summary({"sampled": len(rows)})
+    s = f.summary({"sampled": len(rows), "offline": args.offline})
+    if not s["requests"]:  # 全部讀快取時，報告沿用最近一次真正連網核對的統計
+        runs = [json.loads(x) for x in (LOG_DIR / "runs.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+        net = [r for r in runs if r.get("run") == "verify" and r.get("requests")]
+        if net:
+            s = dict(net[-1], note="報告由快取重產")
     out = pd.DataFrame(rows)
     out.to_csv(PROCESSED_DIR / "verify_sample.csv", index=False)
     write_report(out, s, args)
@@ -92,9 +102,9 @@ def write_report(out: pd.DataFrame, s: dict, args) -> None:
 
     lines = [
         "# 必做查證紀錄：每板抽 10 篇與網頁核對", "",
-        f"- 執行時間：{datetime.now():%Y-%m-%d %H:%M}；抽樣：每板 {args.n} 篇、隨機種子 {args.seed}（可重現）",
+        f"- 核對時間：{s.get('finished_at', f'{datetime.now():%Y-%m-%dT%H:%M}')[:16].replace('T', ' ')}；抽樣：每板 {args.n} 篇、隨機種子 {args.seed}（可重現）",
         f"- 請求：{s['requests']} 次、耗時 {s['wall_seconds']} 秒；只解析時間與推/噓/→ 數量，不保存內文",
-        "- 判定規則：時間差 ≤ 60 秒為一致；推噓數換成列表頁顯示規則後相同為一致，差 ≤ 2 為小差異（擷取後又有推文）", "",
+        "- 判定規則：時間差 ≤ 60 秒為一致；推噓數換成列表頁顯示規則後相同為一致，差 ≤ 2 為小差異（原因見文末「差異逐篇說明」）", "",
         "## 總結", "",
         f"| 項目 | 一致 | 小差異 | 不一致 | 無法核對 |", "|---|---|---|---|---|",
         f"| 發文時間 | {cnt('time_result', '一致')} | – | {cnt('time_result', '不一致')} | {cnt('time_result', '無法核對')} |",
@@ -112,10 +122,15 @@ def write_report(out: pd.DataFrame, s: dict, args) -> None:
         lines.append(f"| {r['board']} | [{title}]({r['url']}) | {r['ours_time']} | {r.get('web_time') or '–'} | "
                      f"{r['ours_nrec']} | {web_pb} | {r['time_result']}／{r['nrec_result']} |")
     bad = out[(out.time_result == "不一致") | (out.nrec_result == "不一致")]
-    lines += ["", "## 不一致的處理", ""]
-    lines.append("沒有不一致。" if bad.empty else
-                 "以下文章需人工點開確認原因（常見：文章被修改標頭、推文被板主刪除、擷取後隔很久才核對）：\n\n"
-                 + "\n".join(f"- {r['board']} {r['aid']}：{r['note'] or '待查'}" for _, r in bad.iterrows()))
+    odd = out[(out.time_result != "一致") | (out.nrec_result != "一致")]
+    lines += ["", "## 差異清單", ""]
+    lines.append("全部一致。" if odd.empty else "\n".join(
+        f"- {r['board']} [{str(r['title']).replace('|', '｜')[:28]}]({r['url']})：時間 {r['time_result']}、推噓 {r['nrec_result']}"
+        f"（資料集 {r['ours_nrec']}，網頁 推 {r['web_push']}／噓 {r['web_boo']}）{('；' + r['note']) if isinstance(r['note'], str) and r['note'] else ''}"
+        for _, r in odd.iterrows()))
+    notes = ROOT / "docs" / "查證差異說明.md"
+    if notes.exists():  # 人工逐篇說明（重產報告時不會被覆蓋）
+        lines += ["", notes.read_text(encoding="utf-8").strip()]
     (ROOT / "docs").mkdir(exist_ok=True)
     (ROOT / "docs" / "查證紀錄.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"\n時間一致 {cnt('time_result', '一致')}/{len(out)}；推噓一致 {cnt('nrec_result', '一致')}、"

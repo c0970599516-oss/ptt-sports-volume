@@ -45,7 +45,7 @@ BOARDS = [
     {"board": "MLB",          "aliases": [],              "zh": "美國職棒",     "sport": "棒球",   "tier": "主流"},
     {"board": "NBA",          "aliases": [],              "zh": "NBA",          "sport": "籃球",   "tier": "主流"},
     {"board": "basketballTW", "aliases": ["BasketballTW"], "zh": "台灣籃球",    "sport": "籃球",   "tier": "主流"},
-    {"board": "Soccer",       "aliases": ["soccer"],      "zh": "足球",         "sport": "足球",   "tier": "主流"},
+    {"board": "WorldCup",     "aliases": ["worldcup"],    "zh": "足球",         "sport": "足球",   "tier": "主流"},
     {"board": "Badminton",    "aliases": ["badminton"],   "zh": "羽球",         "sport": "羽球",   "tier": "非主流"},
     {"board": "Tennis",       "aliases": ["tennis"],      "zh": "網球",         "sport": "網球",   "tier": "非主流"},
     {"board": "Volleyball",   "aliases": ["volleyball"],  "zh": "排球",         "sport": "排球",   "tier": "非主流"},

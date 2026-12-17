@@ -1,0 +1,710 @@
+{
+  "rules_version": "1.1",
+  "events": [
+    {
+      "id": "premier12_2024",
+      "name": "2024 世界棒球12強",
+      "sport": "棒球",
+      "kind": "國際賽",
+      "start": "2024-11-09",
+      "end": "2024-11-24",
+      "official": true,
+      "tagged_posts": 2963,
+      "boards": {
+        "Baseball": 2954,
+        "basketballTW": 7,
+        "MLB": 1,
+        "TableTennis": 1
+      },
+      "peak_date": "2024-11-24",
+      "peak_posts": 391,
+      "observed_start": "2024-11-14",
+      "observed_end": "2024-11-27"
+    },
+    {
+      "id": "wbcq_2025",
+      "name": "2025 WBC 資格賽（台北）",
+      "sport": "棒球",
+      "kind": "國際賽",
+      "start": "2025-02-21",
+      "end": "2025-02-25",
+      "official": true,
+      "tagged_posts": 642,
+      "boards": {
+        "Baseball": 642
+      },
+      "peak_date": "2025-02-25",
+      "peak_posts": 87,
+      "observed_start": "2025-02-20",
+      "observed_end": "2025-02-28"
+    },
+    {
+      "id": "winter_olympics_2026",
+      "name": "2026 米蘭冬奧",
+      "sport": "綜合",
+      "kind": "國際賽",
+      "start": "2026-02-06",
+      "end": "2026-02-22",
+      "official": true,
+      "tagged_posts": 23,
+      "boards": {
+        "Olympics_ISG": 22,
+        "Baseball": 1
+      },
+      "peak_date": "2026-02-07",
+      "peak_posts": 2,
+      "observed_start": "2026-02-07",
+      "observed_end": "2026-02-20"
+    },
+    {
+      "id": "wbc_2026",
+      "name": "2026 世界棒球經典賽 WBC",
+      "sport": "棒球",
+      "kind": "國際賽",
+      "start": "2026-03-05",
+      "end": "2026-03-17",
+      "official": true,
+      "tagged_posts": 2395,
+      "boards": {
+        "Baseball": 2354,
+        "MLB": 39,
+        "NBA": 2
+      },
+      "peak_date": "2026-03-08",
+      "peak_posts": 236,
+      "observed_start": "2026-02-27",
+      "observed_end": "2026-03-18"
+    },
+    {
+      "id": "fifa_wc_2026",
+      "name": "2026 FIFA 世界盃足球賽",
+      "sport": "足球",
+      "kind": "國際賽",
+      "start": "2026-06-11",
+      "end": "2026-07-19",
+      "official": true,
+      "tagged_posts": 10,
+      "boards": {
+        "Baseball": 5,
+        "NBA": 2,
+        "NFL": 2,
+        "Tennis": 1
+      },
+      "peak_date": "2026-06-20",
+      "peak_posts": 2,
+      "observed_start": "2026-06-20",
+      "observed_end": "2026-06-20"
+    },
+    {
+      "id": "asian_games_2026",
+      "name": "2026 愛知・名古屋亞運",
+      "sport": "綜合",
+      "kind": "國際賽",
+      "start": "2026-09-19",
+      "end": "2026-10-04",
+      "official": true,
+      "tagged_posts": 482,
+      "boards": {
+        "Baseball": 189,
+        "Olympics_ISG": 120,
+        "basketballTW": 89,
+        "Tennis": 32,
+        "Badminton": 22,
+        "TableTennis": 12,
+        "Golf": 10,
+        "Volleyball": 8
+      },
+      "peak_date": "2026-09-27",
+      "peak_posts": 42,
+      "observed_start": "2026-09-12",
+      "observed_end": "2026-10-03"
+    },
+    {
+      "id": "ao_2025",
+      "name": "2025 澳網",
+      "sport": "網球",
+      "kind": "國際賽",
+      "start": "2025-01-12",
+      "end": "2025-01-26",
+      "official": true,
+      "tagged_posts": 104,
+      "boards": {
+        "Tennis": 104
+      },
+      "peak_date": "2025-01-26",
+      "peak_posts": 9,
+      "observed_start": "2025-01-10",
+      "observed_end": "2025-01-31"
+    },
+    {
+      "id": "nba_deadline_2025",
+      "name": "2025 NBA 交易大限（唐西奇交易）",
+      "sport": "籃球",
+      "kind": "聯賽事件",
+      "start": "2025-02-02",
+      "end": "2025-02-06",
+      "official": true,
+      "tagged_posts": 236,
+      "boards": {
+        "NBA": 236
+      },
+      "peak_date": "2025-02-02",
+      "peak_posts": 57,
+      "observed_start": "2025-02-02",
+      "observed_end": "2025-02-07"
+    },
+    {
+      "id": "superbowl_2025",
+      "name": "2025 超級盃 LIX",
+      "sport": "美式足球",
+      "kind": "聯賽事件",
+      "start": "2025-02-09",
+      "end": "2025-02-09",
+      "official": true,
+      "tagged_posts": 21,
+      "boards": {
+        "NFL": 20,
+        "Baseball": 1
+      },
+      "peak_date": "2025-02-10",
+      "peak_posts": 9,
+      "observed_start": "2025-02-08",
+      "observed_end": "2025-02-10"
+    },
+    {
+      "id": "all_england_2025",
+      "name": "2025 全英羽球公開賽",
+      "sport": "羽球",
+      "kind": "國際賽",
+      "start": "2025-03-11",
+      "end": "2025-03-16",
+      "official": true,
+      "tagged_posts": 12,
+      "boards": {
+        "Badminton": 12
+      },
+      "peak_date": "2025-03-12",
+      "peak_posts": 2,
+      "observed_start": "2025-03-12",
+      "observed_end": "2025-03-17"
+    },
+    {
+      "id": "masters_golf_2025",
+      "name": "2025 美國名人賽（高爾夫）",
+      "sport": "高爾夫",
+      "kind": "國際賽",
+      "start": "2025-04-10",
+      "end": "2025-04-13",
+      "official": true,
+      "tagged_posts": 1,
+      "boards": {
+        "Golf": 1
+      },
+      "peak_date": "2025-04-14",
+      "peak_posts": 1,
+      "observed_start": "2025-04-14",
+      "observed_end": "2025-04-14"
+    },
+    {
+      "id": "sudirman_2025",
+      "name": "2025 蘇迪曼盃",
+      "sport": "羽球",
+      "kind": "國際賽",
+      "start": "2025-04-27",
+      "end": "2025-05-04",
+      "official": true,
+      "tagged_posts": 11,
+      "boards": {
+        "Badminton": 11
+      },
+      "peak_date": "2025-04-23",
+      "peak_posts": 2,
+      "observed_start": "2025-04-23",
+      "observed_end": "2025-04-28"
+    },
+    {
+      "id": "wmg_2025",
+      "name": "2025 雙北世壯運",
+      "sport": "綜合",
+      "kind": "國際賽",
+      "start": "2025-05-17",
+      "end": "2025-05-30",
+      "official": true,
+      "tagged_posts": 54,
+      "boards": {
+        "Baseball": 31,
+        "basketballTW": 15,
+        "Olympics_ISG": 4,
+        "Badminton": 2,
+        "Volleyball": 2
+      },
+      "peak_date": "2025-05-28",
+      "peak_posts": 11,
+      "observed_start": "2025-05-20",
+      "observed_end": "2025-05-29"
+    },
+    {
+      "id": "wttc_2025",
+      "name": "2025 世界桌球錦標賽（個人賽）",
+      "sport": "桌球",
+      "kind": "國際賽",
+      "start": "2025-05-17",
+      "end": "2025-05-25",
+      "official": true,
+      "tagged_posts": 12,
+      "boards": {
+        "TableTennis": 12
+      },
+      "peak_date": "2025-05-25",
+      "peak_posts": 4,
+      "observed_start": "2025-05-23",
+      "observed_end": "2025-05-25"
+    },
+    {
+      "id": "rg_2025",
+      "name": "2025 法網",
+      "sport": "網球",
+      "kind": "國際賽",
+      "start": "2025-05-25",
+      "end": "2025-06-08",
+      "official": true,
+      "tagged_posts": 87,
+      "boards": {
+        "Tennis": 87
+      },
+      "peak_date": "2025-06-09",
+      "peak_posts": 14,
+      "observed_start": "2025-05-25",
+      "observed_end": "2025-06-09"
+    },
+    {
+      "id": "ucl_final_2025",
+      "name": "2025 歐冠決賽",
+      "sport": "足球",
+      "kind": "國際賽",
+      "start": "2025-05-31",
+      "end": "2025-05-31",
+      "official": true,
+      "tagged_posts": 0,
+      "boards": {}
+    },
+    {
+      "id": "nba_finals_2025",
+      "name": "2025 NBA 總冠軍賽",
+      "sport": "籃球",
+      "kind": "聯賽事件",
+      "start": "2025-06-05",
+      "end": "2025-06-22",
+      "official": true,
+      "tagged_posts": 149,
+      "boards": {
+        "NBA": 149
+      },
+      "peak_date": "2025-06-06",
+      "peak_posts": 17,
+      "observed_start": "2025-06-04",
+      "observed_end": "2025-06-24"
+    },
+    {
+      "id": "cwc_2025",
+      "name": "2025 FIFA 世俱盃",
+      "sport": "足球",
+      "kind": "國際賽",
+      "start": "2025-06-14",
+      "end": "2025-07-13",
+      "official": true,
+      "tagged_posts": 0,
+      "boards": {}
+    },
+    {
+      "id": "wimbledon_2025",
+      "name": "2025 溫網",
+      "sport": "網球",
+      "kind": "國際賽",
+      "start": "2025-06-30",
+      "end": "2025-07-13",
+      "official": true,
+      "tagged_posts": 80,
+      "boards": {
+        "Tennis": 80
+      },
+      "peak_date": "2025-07-13",
+      "peak_posts": 13,
+      "observed_start": "2025-07-01",
+      "observed_end": "2025-07-14"
+    },
+    {
+      "id": "fiba_asia_2025",
+      "name": "2025 FIBA 亞洲盃",
+      "sport": "籃球",
+      "kind": "國際賽",
+      "start": "2025-08-05",
+      "end": "2025-08-17",
+      "official": true,
+      "tagged_posts": 256,
+      "boards": {
+        "basketballTW": 254,
+        "NBA": 2
+      },
+      "peak_date": "2025-08-14",
+      "peak_posts": 32,
+      "observed_start": "2025-07-31",
+      "observed_end": "2025-08-18"
+    },
+    {
+      "id": "world_games_2025",
+      "name": "2025 成都世運",
+      "sport": "綜合",
+      "kind": "國際賽",
+      "start": "2025-08-07",
+      "end": "2025-08-17",
+      "official": true,
+      "tagged_posts": 4,
+      "boards": {
+        "Olympics_ISG": 4
+      },
+      "peak_date": "2025-08-05",
+      "peak_posts": 2,
+      "observed_start": "2025-08-05",
+      "observed_end": "2025-08-05"
+    },
+    {
+      "id": "vb_wc_2025",
+      "name": "2025 排球世錦賽（女 8/22–9/7、男 9/12–9/28）",
+      "sport": "排球",
+      "kind": "國際賽",
+      "start": "2025-08-22",
+      "end": "2025-09-28",
+      "official": true,
+      "tagged_posts": 4,
+      "boards": {
+        "Volleyball": 4
+      },
+      "peak_date": "2025-09-12",
+      "peak_posts": 2,
+      "observed_start": "2025-09-12",
+      "observed_end": "2025-09-12"
+    },
+    {
+      "id": "uso_2025",
+      "name": "2025 美網",
+      "sport": "網球",
+      "kind": "國際賽",
+      "start": "2025-08-24",
+      "end": "2025-09-07",
+      "official": true,
+      "tagged_posts": 102,
+      "boards": {
+        "Tennis": 100,
+        "NBA": 2
+      },
+      "peak_date": "2025-09-06",
+      "peak_posts": 9,
+      "observed_start": "2025-08-22",
+      "observed_end": "2025-09-08"
+    },
+    {
+      "id": "bwf_wc_2025",
+      "name": "2025 羽球世錦賽",
+      "sport": "羽球",
+      "kind": "國際賽",
+      "start": "2025-08-25",
+      "end": "2025-08-31",
+      "official": true,
+      "tagged_posts": 8,
+      "boards": {
+        "Badminton": 8
+      },
+      "peak_date": "2025-08-29",
+      "peak_posts": 2,
+      "observed_start": "2025-08-29",
+      "observed_end": "2025-08-29"
+    },
+    {
+      "id": "u18_2025",
+      "name": "2025 U18 世界盃棒球",
+      "sport": "棒球",
+      "kind": "國際賽",
+      "start": "2025-09-05",
+      "end": "2025-09-14",
+      "official": true,
+      "tagged_posts": 151,
+      "boards": {
+        "Baseball": 151
+      },
+      "peak_date": "2025-09-14",
+      "peak_posts": 28,
+      "observed_start": "2025-09-04",
+      "observed_end": "2025-09-14"
+    },
+    {
+      "id": "cpbl_ts_2025",
+      "name": "2025 中職台灣大賽",
+      "sport": "棒球",
+      "kind": "聯賽事件",
+      "start": "2025-10-15",
+      "end": "2025-11-05",
+      "official": false,
+      "tagged_posts": 342,
+      "boards": {
+        "Baseball": 342
+      },
+      "peak_date": "2025-10-27",
+      "peak_posts": 52,
+      "observed_start": "2025-10-16",
+      "observed_end": "2025-10-28"
+    },
+    {
+      "id": "ws_2025",
+      "name": "2025 MLB 世界大賽",
+      "sport": "棒球",
+      "kind": "聯賽事件",
+      "start": "2025-10-24",
+      "end": "2025-11-01",
+      "official": true,
+      "tagged_posts": 272,
+      "boards": {
+        "Baseball": 258,
+        "MLB": 14
+      },
+      "peak_date": "2025-11-02",
+      "peak_posts": 92,
+      "observed_start": "2025-11-02",
+      "observed_end": "2025-11-02"
+    },
+    {
+      "id": "ao_2026",
+      "name": "2026 澳網",
+      "sport": "網球",
+      "kind": "國際賽",
+      "start": "2026-01-18",
+      "end": "2026-02-01",
+      "official": true,
+      "tagged_posts": 101,
+      "boards": {
+        "Tennis": 101
+      },
+      "peak_date": "2026-01-30",
+      "peak_posts": 12,
+      "observed_start": "2026-01-17",
+      "observed_end": "2026-02-02"
+    },
+    {
+      "id": "superbowl_2026",
+      "name": "2026 超級盃 LX",
+      "sport": "美式足球",
+      "kind": "聯賽事件",
+      "start": "2026-02-08",
+      "end": "2026-02-08",
+      "official": true,
+      "tagged_posts": 25,
+      "boards": {
+        "NFL": 24,
+        "NBA": 1
+      },
+      "peak_date": "2026-02-08",
+      "peak_posts": 7,
+      "observed_start": "2026-02-02",
+      "observed_end": "2026-02-10"
+    },
+    {
+      "id": "all_england_2026",
+      "name": "2026 全英羽球公開賽",
+      "sport": "羽球",
+      "kind": "國際賽",
+      "start": "2026-03-03",
+      "end": "2026-03-08",
+      "official": true,
+      "tagged_posts": 11,
+      "boards": {
+        "Badminton": 11
+      },
+      "peak_date": "2026-03-08",
+      "peak_posts": 5,
+      "observed_start": "2026-03-07",
+      "observed_end": "2026-03-08"
+    },
+    {
+      "id": "masters_golf_2026",
+      "name": "2026 美國名人賽（高爾夫）",
+      "sport": "高爾夫",
+      "kind": "國際賽",
+      "start": "2026-04-09",
+      "end": "2026-04-12",
+      "official": true,
+      "tagged_posts": 2,
+      "boards": {
+        "Golf": 2
+      },
+      "peak_date": "2026-04-10",
+      "peak_posts": 1,
+      "observed_start": "2026-04-10",
+      "observed_end": "2026-04-12"
+    },
+    {
+      "id": "thomas_uber_2026",
+      "name": "2026 湯姆盃／尤伯盃",
+      "sport": "羽球",
+      "kind": "國際賽",
+      "start": "2026-04-24",
+      "end": "2026-05-03",
+      "official": true,
+      "tagged_posts": 12,
+      "boards": {
+        "Badminton": 12
+      },
+      "peak_date": "2026-04-28",
+      "peak_posts": 3,
+      "observed_start": "2026-04-28",
+      "observed_end": "2026-05-03"
+    },
+    {
+      "id": "wttc_2026",
+      "name": "2026 世界桌球團體錦標賽",
+      "sport": "桌球",
+      "kind": "國際賽",
+      "start": "2026-04-28",
+      "end": "2026-05-10",
+      "official": true,
+      "tagged_posts": 4,
+      "boards": {
+        "TableTennis": 4
+      },
+      "peak_date": "2026-05-05",
+      "peak_posts": 1,
+      "observed_start": "2026-05-05",
+      "observed_end": "2026-05-10"
+    },
+    {
+      "id": "rg_2026",
+      "name": "2026 法網",
+      "sport": "網球",
+      "kind": "國際賽",
+      "start": "2026-05-24",
+      "end": "2026-06-07",
+      "official": true,
+      "tagged_posts": 84,
+      "boards": {
+        "Tennis": 84
+      },
+      "peak_date": "2026-05-28",
+      "peak_posts": 8,
+      "observed_start": "2026-05-23",
+      "observed_end": "2026-06-08"
+    },
+    {
+      "id": "ucl_final_2026",
+      "name": "2026 歐冠決賽",
+      "sport": "足球",
+      "kind": "國際賽",
+      "start": "2026-05-30",
+      "end": "2026-05-30",
+      "official": true,
+      "tagged_posts": 0,
+      "boards": {}
+    },
+    {
+      "id": "nba_finals_2026",
+      "name": "2026 NBA 總冠軍賽",
+      "sport": "籃球",
+      "kind": "聯賽事件",
+      "start": "2026-06-03",
+      "end": "2026-06-21",
+      "official": false,
+      "tagged_posts": 106,
+      "boards": {
+        "NBA": 106
+      },
+      "peak_date": "2026-06-14",
+      "peak_posts": 19,
+      "observed_start": "2026-06-02",
+      "observed_end": "2026-06-16"
+    },
+    {
+      "id": "wimbledon_2026",
+      "name": "2026 溫網",
+      "sport": "網球",
+      "kind": "國際賽",
+      "start": "2026-06-29",
+      "end": "2026-07-12",
+      "official": true,
+      "tagged_posts": 40,
+      "boards": {
+        "Tennis": 40
+      },
+      "peak_date": "2026-06-29",
+      "peak_posts": 5,
+      "observed_start": "2026-06-29",
+      "observed_end": "2026-07-13"
+    },
+    {
+      "id": "bwf_wc_2026",
+      "name": "2026 羽球世錦賽",
+      "sport": "羽球",
+      "kind": "國際賽",
+      "start": "2026-08-17",
+      "end": "2026-08-23",
+      "official": false,
+      "tagged_posts": 14,
+      "boards": {
+        "Badminton": 14
+      },
+      "peak_date": "2026-08-23",
+      "peak_posts": 3,
+      "observed_start": "2026-08-20",
+      "observed_end": "2026-08-24"
+    },
+    {
+      "id": "uso_2026",
+      "name": "2026 美網",
+      "sport": "網球",
+      "kind": "國際賽",
+      "start": "2026-08-30",
+      "end": "2026-09-13",
+      "official": false,
+      "tagged_posts": 106,
+      "boards": {
+        "Tennis": 106
+      },
+      "peak_date": "2026-08-31",
+      "peak_posts": 8,
+      "observed_start": "2026-08-23",
+      "observed_end": "2026-09-16"
+    },
+    {
+      "id": "cpbl_ts_2026",
+      "name": "2026 中職台灣大賽",
+      "sport": "棒球",
+      "kind": "聯賽事件",
+      "start": "2026-10-15",
+      "end": "2026-11-05",
+      "official": false,
+      "tagged_posts": 341,
+      "boards": {
+        "Baseball": 341
+      },
+      "peak_date": "2026-10-26",
+      "peak_posts": 43,
+      "observed_start": "2026-10-16",
+      "observed_end": "2026-10-27"
+    },
+    {
+      "id": "ws_2026",
+      "name": "2026 MLB 世界大賽",
+      "sport": "棒球",
+      "kind": "聯賽事件",
+      "start": "2026-10-23",
+      "end": "2026-11-02",
+      "official": false,
+      "tagged_posts": 74,
+      "boards": {
+        "Baseball": 71,
+        "MLB": 3
+      },
+      "peak_date": "2026-10-28",
+      "peak_posts": 13,
+      "observed_start": "2026-10-21",
+      "observed_end": "2026-10-29"
+    }
+  ]
+}

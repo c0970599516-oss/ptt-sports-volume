@@ -1,0 +1,142 @@
+{
+  "start": "2024-11-01",
+  "end": "2026-11-30",
+  "boards": [
+    {
+      "board": "Baseball",
+      "url_name": "Baseball",
+      "available": true,
+      "latest": 23352,
+      "first": 17576,
+      "last": 23303,
+      "fetch_from": 17575,
+      "fetch_to": 23304,
+      "pages": 5730
+    },
+    {
+      "board": "MLB",
+      "url_name": "MLB",
+      "available": true,
+      "latest": 2458,
+      "first": 2257,
+      "last": 2458,
+      "fetch_from": 2256,
+      "fetch_to": 2458,
+      "pages": 203
+    },
+    {
+      "board": "NBA",
+      "url_name": "NBA",
+      "available": true,
+      "latest": 6511,
+      "first": 5157,
+      "last": 6479,
+      "fetch_from": 5156,
+      "fetch_to": 6480,
+      "pages": 1325
+    },
+    {
+      "board": "basketballTW",
+      "url_name": "basketballTW",
+      "available": true,
+      "latest": 4004,
+      "first": 3169,
+      "last": 3992,
+      "fetch_from": 3168,
+      "fetch_to": 3993,
+      "pages": 826
+    },
+    {
+      "board": "Soccer",
+      "available": false
+    },
+    {
+      "board": "Badminton",
+      "url_name": "Badminton",
+      "available": true,
+      "latest": 1803,
+      "first": 1734,
+      "last": 1803,
+      "fetch_from": 1733,
+      "fetch_to": 1803,
+      "pages": 71
+    },
+    {
+      "board": "Tennis",
+      "url_name": "Tennis",
+      "available": true,
+      "latest": 2634,
+      "first": 2463,
+      "last": 2632,
+      "fetch_from": 2462,
+      "fetch_to": 2633,
+      "pages": 172
+    },
+    {
+      "board": "Volleyball",
+      "url_name": "Volleyball",
+      "available": true,
+      "latest": 1296,
+      "first": 1258,
+      "last": 1294,
+      "fetch_from": 1257,
+      "fetch_to": 1295,
+      "pages": 39
+    },
+    {
+      "board": "TableTennis",
+      "url_name": "tabletennis",
+      "available": true,
+      "latest": 1929,
+      "first": 1876,
+      "last": 1929,
+      "fetch_from": 1875,
+      "fetch_to": 1929,
+      "pages": 55
+    },
+    {
+      "board": "Golf",
+      "url_name": "Golf",
+      "available": true,
+      "latest": 592,
+      "first": 554,
+      "last": 592,
+      "fetch_from": 553,
+      "fetch_to": 592,
+      "pages": 40
+    },
+    {
+      "board": "NFL",
+      "url_name": "NFL",
+      "available": true,
+      "latest": 760,
+      "first": 720,
+      "last": 758,
+      "fetch_from": 719,
+      "fetch_to": 759,
+      "pages": 41
+    },
+    {
+      "board": "Olympics_ISG",
+      "url_name": "Olympics_ISG",
+      "available": true,
+      "latest": 1574,
+      "first": 1550,
+      "last": 1574,
+      "fetch_from": 1549,
+      "fetch_to": 1574,
+      "pages": 26
+    }
+  ],
+  "estimate": {
+    "plan_requests": 207,
+    "plan_wall_seconds": 259.2,
+    "measured_sec_per_request": 1.25,
+    "avg_latency_ms": 838.7,
+    "fetch_requests": 8528,
+    "fetch_hours": 2.96,
+    "fetch_megabytes": 189.3,
+    "delay": 1.0,
+    "jitter": 0.5
+  }
+}

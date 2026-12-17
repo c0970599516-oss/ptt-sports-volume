@@ -30,7 +30,7 @@ SITE_DATA = Path(os.environ.get("PTT_SITE_DATA", ROOT / "site" / "data.json"))
 SEASON_MONTHS = {
     "Baseball": [3, 4, 5, 6, 7, 8, 9, 10], "MLB": [3, 4, 5, 6, 7, 8, 9, 10],
     "NBA": [10, 11, 12, 1, 2, 3, 4, 5, 6], "basketballTW": [10, 11, 12, 1, 2, 3, 4, 5, 6],
-    "Soccer": [8, 9, 10, 11, 12, 1, 2, 3, 4, 5], "NFL": [9, 10, 11, 12, 1, 2],
+    "WorldCup": [8, 9, 10, 11, 12, 1, 2, 3, 4, 5], "NFL": [9, 10, 11, 12, 1, 2],
     "Badminton": None, "Tennis": None, "Volleyball": None, "TableTennis": None,
     "Golf": None, "Olympics_ISG": None,
 }
@@ -42,6 +42,7 @@ PEAK_RATIO = 1.5               # 高峰日 ≥ 基準中位數 × 1.5
 PEAK_Z = 3.0                   # 且穩健 z ≥ 3（MAD；以 3 日滾動平均計）
 POISSON_P = 0.001              # 且 3 日總篇數在基準 Poisson 分布下 p < 0.001
 POST_BACK = 1.25               # 事後期平均 < 基準 × 1.25 → 「短暫」
+CONFOUND_PAD = 2  # 高峰日落在該板單項賽事 ±2 天內 → 同期干擾，不歸因給綜合賽會
 SPIKE_Z, SPIKE_RATIO, SPIKE_MIN = 4.0, 1.8, 10
 
 
@@ -163,6 +164,16 @@ def main():
             m.update({"event": ev["id"], "event_name": ev["name"], "event_sport": ev["sport"], "kind": ev["kind"],
                       "board": b["board"], "tier": b["tier"], "edge_of_period": edge,
                       "window_start": es.strftime("%Y-%m-%d"), "window_end": ee.strftime("%Y-%m-%d")})
+            # 同期干擾：綜合賽會（或他項運動）期間，該板自己的單項賽事也在進行，高峰無法歸因給這個賽事
+            m["confounded_by"] = ""
+            if ev["sport"] != b["sport"] and m["verdict"] != "無明顯變化":
+                pk = d(m["peak_date"])
+                hit = [ev2["name"] for ev2, es2, ee2 in windows
+                       if ev2 is not ev and ev2["sport"] == b["sport"]
+                       and es2 - timedelta(days=CONFOUND_PAD) <= pk <= ee2 + timedelta(days=CONFOUND_PAD)]
+                if hit:
+                    m["confounded_by"] = "、".join(hit)
+                    m["verdict"] = "同期干擾"
             impact.append(m)
     pd.DataFrame(impact).to_csv(PROCESSED_DIR / "event_impact.csv", index=False)
 
@@ -286,13 +297,25 @@ def main():
         "ranking": ranking, "season": season, "events": events_out, "impact": impact,
         "spikes": spikes, "topics": topic_share, "topic_names": [t["name"] for t in rules["topics"]],
         "trends": trends, "placebo": placebo, "cost": cost, "verify": verify, "quality": quality, "audit": audit,
-        "thresholds": {"peak_ratio": PEAK_RATIO, "peak_z": PEAK_Z, "post_back": POST_BACK,
+        "thresholds": {"peak_ratio": PEAK_RATIO, "peak_z": PEAK_Z, "post_back": POST_BACK, "confound_pad": CONFOUND_PAD,
                        "base": [BASE_FROM, BASE_TO], "post": [POST_FROM, POST_TO], "poisson_p": POISSON_P},
     }
     SITE_DATA.parent.mkdir(parents=True, exist_ok=True)
-    SITE_DATA.write_text(json.dumps(site, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    SITE_DATA.write_text(json.dumps(clean_nan(site), ensure_ascii=False, separators=(",", ":"), allow_nan=False),
+                         encoding="utf-8")
     print_summary(ranking, impact, season, placebo)
     print(f"\n→ site/data.json（{SITE_DATA.stat().st_size / 1e3:.0f} KB）、data/processed/ranking.csv、monthly.csv、event_impact.csv")
+
+
+def clean_nan(x):
+    """JSON 不接受 NaN：遞迴換成 null。"""
+    if isinstance(x, float) and (math.isnan(x) or math.isinf(x)):
+        return None
+    if isinstance(x, dict):
+        return {k: clean_nan(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [clean_nan(v) for v in x]
+    return x
 
 
 def relevant(ev, b) -> bool:
@@ -407,7 +430,8 @@ def print_summary(ranking, impact, season, placebo=None):
     print("=== 國際賽事 × 非主流看板：短暫高峰 ===")
     for x in impact:
         if x["tier"] == "非主流" and x["verdict"] != "無明顯變化":
-            print(f"  {x['event_name']:<26} {x['board']:<12} 高峰 {x['peak_date']} ×{x['peak_ratio']}  z={x['z']}  p={x['p_poisson']}  事後 ×{x['post_ratio']}  標註占比 {x['tagged_share_peak']}  {x['verdict']}")
+            extra = f"（同期：{x['confounded_by']}）" if x.get("confounded_by") else ""
+            print(f"  {x['event_name']:<26} {x['board']:<12} 高峰 {x['peak_date']} ×{x['peak_ratio']}  z={x['z']}  p={x['p_poisson']}  事後 ×{x['post_ratio']}  標註占比 {x['tagged_share_peak']}  {x['verdict']}{extra}")
 
 
 if __name__ == "__main__":

@@ -100,7 +100,7 @@
         <div class="seg" id="ev-tier-seg"><button data-v="non" class="on">非主流</button><button data-v="all">全部</button></div></div>
     </div>
     <div class="legend-inline">
-      <span><i class="sym">▲</i> 短暫高峰（事後回落）</span><span><i class="sym">■</i> 高峰後維持</span><span><i class="sym dim">·</i> 無明顯變化</span><span class="muted">空白＝賽事與看板無關，不比較</span>
+      <span><i class="sym">▲</i> 短暫高峰（事後回落）</span><span><i class="sym">■</i> 高峰後維持</span><span><i class="sym">◇</i> 同期干擾（撞上該板單項賽事）</span><span><i class="sym dim">·</i> 無明顯變化</span><span class="muted">空白＝賽事與看板無關，不比較</span>
     </div>
     <div class="chart" id="impact-chart" style="height:560px" role="img" aria-label="賽事 × 看板 高峰倍數矩陣"></div>
     <div id="impact-detail" class="detail"><p class="muted">點矩陣中的格子，看該賽事前後的每日發文。</p></div>
@@ -156,7 +156,9 @@
     </div>
     <h3>限制</h3>
     <ul>
-      <li>PTT 使用者偏向台灣年輕男性族群，聲量≠全體閱聽眾興趣；要搭配收視與站內流量資料。</li>
+      <li>PTT 的使用者組成有其偏向，聲量 ≠ 全體閱聽眾的興趣；要搭配收視與站內流量資料。</li>
+      <li>推噓數用列表頁分數：查證發現文字轉播串、熱門文的列表分數會低於文章頁的推文行數，爆文數是保守下限。</li>
+      <li>原規劃的 Soccer 板在 PTT 不存在，足球改用足球綜合板 WorldCup（補抓中）。</li>
       <li>列表頁推噓數最高顯示「爆」（≥100），大文的互動被低估；推噓淨值是推文量的保守下限。</li>
       <li>只看到「現在還在」的文章：被刪除的文章只能計數，無法看標題。</li>
       <li>事件標註只用標題，偏向高精確、低召回；高峰判定不依賴標註。</li>

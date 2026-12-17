@@ -126,8 +126,18 @@ def cmd_plan(args):
         "delay": args.delay, "jitter": args.jitter,
     }
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    PLAN_PATH.write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
     est = plan["estimate"]
+    if args.boards and PLAN_PATH.exists():
+        # 只補估部分看板：保留既有計畫的其他看板，原始估算不動，本次估算另記一筆
+        old = json.loads(PLAN_PATH.read_text(encoding="utf-8"))
+        names = {b["board"] for b in plan["boards"]}
+        valid = {b["board"] for b in BOARDS}
+        kept = [b for b in old["boards"] if b["board"] not in names and b["board"] in valid]
+        order = {b["board"]: i for i, b in enumerate(BOARDS)}
+        plan["boards"] = sorted(kept + plan["boards"], key=lambda b: order.get(b["board"], 99))
+        plan["estimate"] = old.get("estimate", est)
+        plan["estimate_addons"] = old.get("estimate_addons", []) + [dict(est, boards=sorted(names))]
+    PLAN_PATH.write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
     print("\n=== 成本估算（W06）===")
     print(f"plan 階段：{summ['requests']} 次請求、{summ['wall_seconds']} 秒（實測 {spr} 秒/請求，平均延遲 {summ['avg_latency_ms']} ms）")
     print(f"fetch 階段：約 {est['fetch_requests']:,} 次請求、約 {est['fetch_hours']} 小時、約 {est['fetch_megabytes']} MB 下載")

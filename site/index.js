@@ -28,13 +28,14 @@
 
   const zh = (b) => (BOARD[b] ? BOARD[b].zh : b);
   const nonMain = (b) => BOARD[b] && BOARD[b].tier === "非主流";
+  const isPeak = (x) => x.verdict === "短暫高峰" || x.verdict === "高峰後維持";
 
   /* ---------------- 開場 ---------------- */
   function hero() {
     const days = D.dates.length;
     const top = D.ranking[0];
     $("#hero-lede").innerHTML = `我們整理了 PTT ${D.boards.length} 個運動看板在 ${META.start} 到 ${META.end}（${days} 天）的 <b>${fmt(META.total_posts)}</b> 篇文章，比較各板的發文量、推噓數，以及 ${D.events.length} 項賽事前後的變化。<b>${top.board}</b>（${top.zh}）每天平均 ${fmt(top.avg_daily)} 篇，是最熱鬧的看板。`;
-    const intlPeaks = D.impact.filter((x) => x.kind === "國際賽" && x.tier === "非主流" && x.verdict !== "無明顯變化").length;
+    const intlPeaks = D.impact.filter((x) => x.kind === "國際賽" && x.tier === "非主流" && isPeak(x)).length;
     const intlPairs = D.impact.filter((x) => x.kind === "國際賽" && x.tier === "非主流").length;
     const stats = [
       [fmt(META.total_posts), "篇文章（未刪除）"],
@@ -56,8 +57,9 @@
     const inter = [...R].filter((r) => r.posts >= 1000).sort((a, b) => b.baoh_per_1k - a.baoh_per_1k);
     const seas = Object.entries(D.season).filter(([, s]) => s.in_off_ratio).sort((a, b) => b[1].in_off_ratio - a[1].in_off_ratio);
     const nm = D.impact.filter((x) => x.kind === "國際賽" && x.tier === "非主流");
-    const nmPeaks = nm.filter((x) => x.verdict !== "無明顯變化").sort((a, b) => b.peak_ratio - a.peak_ratio);
+    const nmPeaks = nm.filter((x) => isPeak(x)).sort((a, b) => b.peak_ratio - a.peak_ratio);
     const transient = nmPeaks.filter((x) => x.verdict === "短暫高峰").length;
+    const conf = nm.filter((x) => x.verdict === "同期干擾");
     const fp = Object.values(D.placebo || {}).map((p) => p.false_positive_rate).filter((x) => x !== null);
     const fpAvg = fp.length ? fp.reduce((a, b) => a + b, 0) / fp.length : null;
     const allSpikes = Object.entries(D.spikes).flatMap(([b, arr]) => arr.map((s) => ({ ...s, board: b })))
@@ -70,7 +72,7 @@
     }
     if (inter.length) items.push(`<strong>互動密度：</strong>每千篇的爆文數最高的是 ${inter[0].board}（${inter[0].baoh_per_1k}），其次 ${inter[1].board}（${inter[1].baoh_per_1k}）。量不大但一篇文能引來上百推，適合做深度或觀點稿。`);
     if (seas.length) items.push(`<strong>賽季效應：</strong>季內／季外發文倍數最大的是 ${seas.slice(0, 3).map(([b, s]) => `${b} ×${s.in_off_ratio}`).join("、")}。${seas[0][1].in_off_ratio >= 2 ? "這些板淡季的日均發文不到季內的一半，" : "職業聯賽板淡季聲量明顯下降，"}淡季的選題要提前排（轉會、選秀、國際賽）。`);
-    if (nm.length) items.push(`<strong>子問題答案：</strong>${nm.length} 個「國際賽 × 非主流看板」組合中，有 ${nmPeaks.length} 個出現顯著高峰，其中 ${transient} 個在賽後 1 個月內回落到賽前 1.25 倍以內（短暫高峰）。${nmPeaks.slice(0, 3).map((x) => `${x.event_name} 時的 ${x.board}（×${x.peak_ratio}）`).join("、")}最明顯。${fpAvg !== null ? `同一套規則套用在沒有賽事的隨機期間，平均誤報率 ${pct(fpAvg, 1)}。` : ""}`);
+    if (nm.length) items.push(`<strong>子問題答案：</strong>${nm.length} 個「國際賽 × 非主流看板」組合中，有 ${nmPeaks.length} 個出現顯著高峰，其中 ${transient} 個在賽後 1 個月內回落到賽前 1.25 倍以內（短暫高峰）。${nmPeaks.slice(0, 3).map((x) => `${x.event_name} 時的 ${x.board}（×${x.peak_ratio}）`).join("、")}最明顯。${conf.length ? `另有 ${conf.length} 組雖有高峰，但同期該板自己的單項賽事也在進行（${conf.map((x) => `${x.event_name}×${x.board} 撞上${x.confounded_by}`).join("、")}），不算進答案。` : ""}${fpAvg !== null ? `同一套規則套用在沒有賽事的隨機期間，平均誤報率 ${pct(fpAvg, 1)}。` : ""}`);
     if (allSpikes.length) {
       const s = allSpikes[0];
       items.push(`<strong>單日最大爆量：</strong>${s.board} 在 ${s.peak_date} 衝到 ${fmt(s.peak_posts)} 篇（平日的 ${s.ratio} 倍）${s.event ? `，主要在談「${esc(s.event)}」` : ""}。`);
@@ -286,7 +288,7 @@
     seg("#ev-tier-seg", (v) => { IM.tier = v; drawImpact(); });
     drawImpact();
     const rows = D.impact.filter((x) => x.verdict !== "無明顯變化").sort((a, b) => b.peak_ratio - a.peak_ratio);
-    $("#impact-table").innerHTML = `<table class="bbs-table compact"><thead><tr><th class="l">賽事</th><th class="l">看板</th><th>基準日均</th><th>賽事期日均</th><th>3 日高峰</th><th>倍數</th><th>z</th><th>事後/基準</th><th>高峰日賽事文占比</th><th class="l">判定</th></tr></thead><tbody>${rows.map((x) => `<tr><td class="l">${esc(x.event_name)}</td><td class="l bname">${x.board}</td><td>${x.base_mean}</td><td>${x.event_mean}</td><td>${x.peak3}（${x.peak_date}）</td><td>×${x.peak_ratio}</td><td>${x.z}</td><td>${x.post_ratio ?? "–"}</td><td>${pct(x.tagged_share_peak)}</td><td class="l">${x.verdict}${x.edge_of_period ? "＊" : ""}</td></tr>`).join("")}</tbody></table><p class="muted">＊ 賽事太靠近研究期間的頭尾，基準期或事後期不完整。</p>`;
+    $("#impact-table").innerHTML = `<table class="bbs-table compact"><thead><tr><th class="l">賽事</th><th class="l">看板</th><th>基準日均</th><th>賽事期日均</th><th>3 日高峰</th><th>倍數</th><th>z</th><th>事後/基準</th><th>高峰日賽事文占比</th><th class="l">判定</th></tr></thead><tbody>${rows.map((x) => `<tr><td class="l">${esc(x.event_name)}</td><td class="l bname">${x.board}</td><td>${x.base_mean}</td><td>${x.event_mean}</td><td>${x.peak3}（${x.peak_date}）</td><td>×${x.peak_ratio}</td><td>${x.z}</td><td>${x.post_ratio ?? "–"}</td><td>${pct(x.tagged_share_peak)}</td><td class="l">${x.verdict}${x.confounded_by ? `（${esc(x.confounded_by)}）` : ""}${x.edge_of_period ? "＊" : ""}</td></tr>`).join("")}</tbody></table><p class="muted">＊ 賽事太靠近研究期間的頭尾，基準期或事後期不完整。「同期干擾」：高峰日前後 ${D.thresholds.confound_pad ?? 2} 天內，該板自己的單項賽事也在進行，高峰不歸因給這項賽事。</p>`;
   }
   function drawImpact() {
     const evs = D.events.filter((e) => IM.kind === "all" || e.kind === "國際賽").sort((a, b) => a.start.localeCompare(b.start)).map((e) => e.id);
@@ -301,20 +303,20 @@
     c.setOption({
       ...base(),
       grid: { left: 250, right: 20, top: 30, bottom: 60 },
-      tooltip: { ...tipStyle(), formatter: (p) => { const x = p.data.rec; return `${esc(x.event_name)} × ${x.board}<br>3 日高峰 ${x.peak3} 篇／基準 ${x.base_median3}（×${x.peak_ratio}，z=${x.z}）<br>事後/基準 ${x.post_ratio ?? "–"}・高峰日賽事文 ${pct(x.tagged_share_peak)}<br><b>${x.verdict}</b>`; } },
+      tooltip: { ...tipStyle(), formatter: (p) => { const x = p.data.rec; return `${esc(x.event_name)} × ${x.board}<br>3 日高峰 ${x.peak3} 篇／基準 ${x.base_median3}（×${x.peak_ratio}，z=${x.z}）<br>事後/基準 ${x.post_ratio ?? "–"}・高峰日賽事文 ${pct(x.tagged_share_peak)}<br><b>${x.verdict}</b>${x.confounded_by ? `（同期：${esc(x.confounded_by)}）` : ""}`; } },
       xAxis: { type: "category", position: "top", data: boards.map((b) => b), ...axisCommon(), axisLabel: { color: C.text2, interval: 0, rotate: boards.length > 8 ? 30 : 0 }, splitLine: { show: false } },
       yAxis: { type: "category", data: evRows.map((id) => name[id]), inverse: true, ...axisCommon(), axisLabel: { color: C.text2, width: 230, overflow: "truncate" }, splitLine: { show: false } },
       visualMap: { min: 1, max: 6, show: true, orient: "horizontal", left: "center", bottom: 6, itemWidth: 12, itemHeight: 200, text: ["≥6×", "1×"], textStyle: { color: C.text2 }, inRange: { color: SEQ }, dimension: 2 },
       series: [{
         type: "heatmap", data,
-        label: { show: true, fontSize: 12, formatter: (p) => ({ 短暫高峰: "▲", 高峰後維持: "■" }[p.data.rec.verdict] || "·"), color: C.text },
+        label: { show: true, fontSize: 12, formatter: (p) => ({ 短暫高峰: "▲", 高峰後維持: "■", 同期干擾: "◇" }[p.data.rec.verdict] || "·"), color: C.text },
         itemStyle: { borderColor: C.surface, borderWidth: 2, borderRadius: 3 },
         emphasis: { itemStyle: { borderColor: C.text, borderWidth: 1 } },
       }],
     }, true);
     c.off("click");
     c.on("click", (p) => p.data && impactDetail(p.data.rec));
-    const first = rec.filter((x) => x.verdict !== "無明顯變化").sort((a, b) => b.peak_ratio - a.peak_ratio)[0];
+    const first = rec.filter((x) => isPeak(x)).sort((a, b) => b.peak_ratio - a.peak_ratio)[0];
     if (first) impactDetail(first);
   }
   function impactDetail(x) {
@@ -416,17 +418,17 @@
       ["抽查篇數", `${v.n}（每板 10 篇，固定隨機種子）`],
       ["發文時間一致", `${v.time["一致"] || 0} / ${v.n}`],
       ["推噓數一致", `${v.nrec["一致"] || 0} / ${v.n}`],
-      ["推噓數小差異（≤2，擷取後又有推文）", `${v.nrec["小差異"] || 0}`],
+      ["推噓數小差異（≤2）", `${v.nrec["小差異"] || 0}`],
       ["推噓數不一致", `${v.nrec["不一致"] || 0}`],
-      ["無法核對（文章已刪等）", `${(v.time["無法核對"] || 0)}`],
-    ]) + `<p class="muted">逐篇明細與連結：<a href="docs/查證紀錄.md">docs/查證紀錄.md</a></p>` : `<p class="muted">尚未執行查證。</p>`;
+      ["時間無法核對（文章頁無時間欄）", `${(v.time["無法核對"] || 0)}`],
+    ]) + `<p class="muted">推噓數不一致的 3 篇都是文字轉播／賽程串：列表頁分數偏低，所以爆文數是保守下限。逐篇明細與原因：<a href="docs/查證紀錄.md">docs/查證紀錄.md</a></p>` : `<p class="muted">尚未執行查證。</p>`;
     const a = D.audit;
     $("#audit-box").innerHTML = a ? kv([
       ["抽查樣本", `${a.sample} 篇（有標註 ${a.tagged_checked}、事件期間未標註 ${a.untagged_checked}）`],
       ["標註精確率", pct(a.precision, 1)],
       ["事件期間漏標率", pct(a.miss_rate, 1)],
-      ["依抽查修改的規則", `${(a.rule_changes || []).length} 條`],
-    ]) + (a.rounds ? `<p class="muted">${esc(a.rounds)}</p>` : "") : `<p class="muted">尚未抽查。</p>`;
+      ["驗收門檻", "精確率 ≥ 90%、漏標率 ≤ 15%"],
+    ]) + (Array.isArray(a.rounds) ? `<ul class="muted">${a.rounds.map((r) => `<li>第 ${r.round} 輪（規則 v${r.rules_version}，種子 ${r.seed}）：精確率 ${pct(r.precision, 1)}、漏標率 ${pct(r.miss_rate, 1)} → ${r.passed ? "通過" : "未過，依 Subagent 建議修改規則後換種子重抽"}</li>`).join("")}</ul>` : "") : `<p class="muted">尚未抽查。</p>`;
     const q = D.quality.boards || {};
     const tot = Object.values(q).reduce((s, x) => ({ del: s.del + x.deleted, all: s.all + x.posts_in_range, mm: s.mm + x.mmdd_mismatch, miss: s.miss + (x.missing_pages || 0) }), { del: 0, all: 0, mm: 0, miss: 0 });
     $("#quality-box").innerHTML = kv([

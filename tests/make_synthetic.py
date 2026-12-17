@@ -9,13 +9,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "ptt_volume"))
 from common import BOARDS, CACHE_DIR, DATA_DIR, TZ_TAIPEI, pseudonymize  # noqa
 
 random.seed(1)
-BASE = {"Baseball": 260, "MLB": 45, "NBA": 300, "basketballTW": 40, "Soccer": 25, "Badminton": 8,
+BASE = {"Baseball": 260, "MLB": 45, "NBA": 300, "basketballTW": 40, "WorldCup": 25, "Badminton": 8,
         "Tennis": 6, "Volleyball": 4, "TableTennis": 3, "Golf": 2, "NFL": 3, "Olympics_ISG": 1}
 SEASON = {"Baseball": range(3, 11), "MLB": range(3, 11), "NBA": [10, 11, 12, 1, 2, 3, 4, 5, 6],
-          "basketballTW": [10, 11, 12, 1, 2, 3, 4, 5, 6], "Soccer": [8, 9, 10, 11, 12, 1, 2, 3, 4, 5], "NFL": [9, 10, 11, 12, 1, 2]}
+          "basketballTW": [10, 11, 12, 1, 2, 3, 4, 5, 6], "WorldCup": [8, 9, 10, 11, 12, 1, 2, 3, 4, 5], "NFL": [9, 10, 11, 12, 1, 2]}
 BUMPS = [("Baseball", "2024-11-12", "2024-11-25", 3.0, "12強 中華隊"), ("Baseball", "2026-03-05", "2026-03-17", 2.5, "WBC 經典賽"),
          ("Badminton", "2026-09-19", "2026-10-04", 3.5, "亞運 中華隊"), ("Volleyball", "2025-08-22", "2025-09-10", 2.5, "女排 世錦賽"),
-         ("Olympics_ISG", "2026-02-06", "2026-02-22", 8, "冬奧"), ("Soccer", "2026-06-11", "2026-07-19", 3, "世界盃"),
+         ("Olympics_ISG", "2026-02-06", "2026-02-22", 8, "冬奧"), ("WorldCup", "2026-06-11", "2026-07-19", 3, "世界盃"),
          ("Tennis", "2025-06-30", "2025-07-13", 2, "溫網"), ("NBA", "2025-02-02", "2025-02-06", 2.5, "交易 Luka"),
          ("TableTennis", "2026-09-19", "2026-10-04", 3, "亞運"), ("Golf", "2025-04-10", "2025-04-13", 3, "名人賽")]
 start, end = datetime(2024, 10, 20), datetime(2026, 12, 10)

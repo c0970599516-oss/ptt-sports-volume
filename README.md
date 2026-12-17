@@ -1,6 +1,6 @@
 # PTT 運動看板聲量地圖
 
-PTT 12 個運動看板（Baseball、NBA、Soccer、Badminton…）在 2024-11 ～ 2026-11 的發文量、推噓數，如何隨賽季與國際賽事變化？國際賽期間，非主流運動的看板會不會短暫爆量？給運動媒體編輯台的選題參考。
+PTT 12 個運動看板（Baseball、NBA、WorldCup（足球綜合板）、Badminton…）在 2024-11 ～ 2026-11 的發文量、推噓數，如何隨賽季與國際賽事變化？國際賽期間，非主流運動的看板會不會短暫爆量？給運動媒體編輯台的選題參考。
 
 **成果網頁**：<https://c0970599516-oss.github.io/ptt-sports-volume/>（GitHub Pages）
 

@@ -1,188 +1,906 @@
 {
-  "version": "1.0",
-  "updated": "2026-12-17",
-  "notes": "事件規則：標題符合 pattern、文章日期落在 [start-pre_days, end+post_days]、看板在 boards 內（* = 全部）才標註。同一篇符合多個事件時取 priority 數字最小者。official=false 的日期是近似值，分析時以資料推定實際高峰期並在圖上標「推定」。pattern 為 Python re，英文不分大小寫。",
-  "defaults": {"pre_days": 7, "post_days": 5},
-  "events": [
-    {"id": "premier12_2024", "name": "2024 世界棒球12強", "sport": "棒球", "kind": "國際賽", "priority": 1,
-     "start": "2024-11-09", "end": "2024-11-24", "official": true,
-     "rules": [{"boards": ["*"], "pattern": "12強|十二強|premier ?12|\\bP12\\b"},
-               {"boards": ["Baseball", "MLB"], "pattern": "中華隊|台灣隊|東京巨蛋|冠軍|奪冠|封王|曾豪駒|陳傑憲|林家正"}]},
-
-    {"id": "wbcq_2025", "name": "2025 WBC 資格賽（台北）", "sport": "棒球", "kind": "國際賽", "priority": 1,
-     "start": "2025-02-21", "end": "2025-02-25", "official": true,
-     "rules": [{"boards": ["*"], "pattern": "WBC|經典賽|資格賽"},
-               {"boards": ["Baseball", "MLB"], "pattern": "中華隊|台灣隊|大巨蛋"}]},
-
-    {"id": "nba_deadline_2025", "name": "2025 NBA 交易大限（唐西奇交易）", "sport": "籃球", "kind": "聯賽事件", "priority": 2,
-     "start": "2025-02-02", "end": "2025-02-06", "official": true, "pre_days": 1, "post_days": 3,
-     "rules": [{"boards": ["NBA"], "pattern": "交易|trade|luka|唐西奇|東契奇|doncic|大限|\\bAD\\b|一眉"}]},
-
-    {"id": "superbowl_2025", "name": "2025 超級盃 LIX", "sport": "美式足球", "kind": "聯賽事件", "priority": 2,
-     "start": "2025-02-09", "end": "2025-02-09", "official": true,
-     "rules": [{"boards": ["*"], "pattern": "超級盃|super ?bowl|\\bSB ?(LIX|59)\\b"}]},
-
-    {"id": "ao_2025", "name": "2025 澳網", "sport": "網球", "kind": "國際賽", "priority": 2,
-     "start": "2025-01-12", "end": "2025-01-26", "official": true,
-     "rules": [{"boards": ["*"], "pattern": "澳網|澳洲網球|australian open|\\bAO\\b"}]},
-
-    {"id": "all_england_2025", "name": "2025 全英羽球公開賽", "sport": "羽球", "kind": "國際賽", "priority": 2,
-     "start": "2025-03-11", "end": "2025-03-16", "official": true,
-     "rules": [{"boards": ["*"], "pattern": "全英|all ?england"}]},
-
-    {"id": "masters_golf_2025", "name": "2025 美國名人賽（高爾夫）", "sport": "高爾夫", "kind": "國際賽", "priority": 2,
-     "start": "2025-04-10", "end": "2025-04-13", "official": true,
-     "rules": [{"boards": ["Golf"], "pattern": "名人賽|masters|綠夾克"}]},
-
-    {"id": "sudirman_2025", "name": "2025 蘇迪曼盃", "sport": "羽球", "kind": "國際賽", "priority": 2,
-     "start": "2025-04-27", "end": "2025-05-04", "official": true,
-     "rules": [{"boards": ["*"], "pattern": "蘇迪曼|sudirman"}]},
-
-    {"id": "wmg_2025", "name": "2025 雙北世壯運", "sport": "綜合", "kind": "國際賽", "priority": 2,
-     "start": "2025-05-17", "end": "2025-05-30", "official": true,
-     "rules": [{"boards": ["*"], "pattern": "世壯運|世界壯年|masters games"}]},
-
-    {"id": "wttc_2025", "name": "2025 世界桌球錦標賽（個人賽）", "sport": "桌球", "kind": "國際賽", "priority": 2,
-     "start": "2025-05-17", "end": "2025-05-25", "official": true,
-     "rules": [{"boards": ["TableTennis"], "pattern": "世桌賽|世錦賽|世界桌球|世界錦標賽|WTTC"}]},
-
-    {"id": "rg_2025", "name": "2025 法網", "sport": "網球", "kind": "國際賽", "priority": 2,
-     "start": "2025-05-25", "end": "2025-06-08", "official": true,
-     "rules": [{"boards": ["*"], "pattern": "法網|法國網球|法國公開賽|roland|\\bRG\\b"}]},
-
-    {"id": "ucl_final_2025", "name": "2025 歐冠決賽", "sport": "足球", "kind": "國際賽", "priority": 2,
-     "start": "2025-05-31", "end": "2025-05-31", "official": true, "pre_days": 3, "post_days": 3,
-     "rules": [{"boards": ["Soccer"], "pattern": "歐冠|UCL|champions league|決賽|巴黎聖日耳曼|PSG|國際米蘭|國米"}]},
-
-    {"id": "nba_finals_2025", "name": "2025 NBA 總冠軍賽", "sport": "籃球", "kind": "聯賽事件", "priority": 2,
-     "start": "2025-06-05", "end": "2025-06-22", "official": true, "pre_days": 2, "post_days": 3,
-     "rules": [{"boards": ["NBA"], "pattern": "總冠軍|冠軍賽|finals|FMVP|雷霆|溜馬|奪冠|封王|G[1-7]\\b"}]},
-
-    {"id": "cwc_2025", "name": "2025 FIFA 世俱盃", "sport": "足球", "kind": "國際賽", "priority": 2,
-     "start": "2025-06-14", "end": "2025-07-13", "official": true,
-     "rules": [{"boards": ["*"], "pattern": "世俱盃|世界俱樂部|club world cup|\\bCWC\\b"}]},
-
-    {"id": "wimbledon_2025", "name": "2025 溫網", "sport": "網球", "kind": "國際賽", "priority": 2,
-     "start": "2025-06-30", "end": "2025-07-13", "official": true,
-     "rules": [{"boards": ["*"], "pattern": "溫網|溫布頓|wimbledon"}]},
-
-    {"id": "fiba_asia_2025", "name": "2025 FIBA 亞洲盃", "sport": "籃球", "kind": "國際賽", "priority": 2,
-     "start": "2025-08-05", "end": "2025-08-17", "official": true,
-     "rules": [{"boards": ["*"], "pattern": "亞洲盃|亞洲杯|asia ?cup"},
-               {"boards": ["basketballTW"], "pattern": "中華隊|台灣隊|男籃|國家隊"}]},
-
-    {"id": "world_games_2025", "name": "2025 成都世運", "sport": "綜合", "kind": "國際賽", "priority": 2,
-     "start": "2025-08-07", "end": "2025-08-17", "official": true,
-     "rules": [{"boards": ["*"], "pattern": "世運|world games"}]},
-
-    {"id": "bwf_wc_2025", "name": "2025 羽球世錦賽", "sport": "羽球", "kind": "國際賽", "priority": 2,
-     "start": "2025-08-25", "end": "2025-08-31", "official": true,
-     "rules": [{"boards": ["Badminton"], "pattern": "世錦賽|世界錦標賽|world championships?"}]},
-
-    {"id": "uso_2025", "name": "2025 美網", "sport": "網球", "kind": "國際賽", "priority": 2,
-     "start": "2025-08-24", "end": "2025-09-07", "official": true,
-     "rules": [{"boards": ["*"], "pattern": "美網|美國網球公開賽|us ?open|\\bUSO\\b"}]},
-
-    {"id": "vb_wc_2025", "name": "2025 排球世錦賽（女 8/22–9/7、男 9/12–9/28）", "sport": "排球", "kind": "國際賽", "priority": 2,
-     "start": "2025-08-22", "end": "2025-09-28", "official": true,
-     "rules": [{"boards": ["Volleyball"], "pattern": "世錦賽|世界錦標賽|world championships?|VWC|女排|男排"}]},
-
-    {"id": "u18_2025", "name": "2025 U18 世界盃棒球", "sport": "棒球", "kind": "國際賽", "priority": 2,
-     "start": "2025-09-05", "end": "2025-09-14", "official": true,
-     "rules": [{"boards": ["Baseball", "MLB"], "pattern": "U-?18|18U|青棒|世界盃"}]},
-
-    {"id": "cpbl_ts_2025", "name": "2025 中職台灣大賽", "sport": "棒球", "kind": "聯賽事件", "priority": 2,
-     "start": "2025-10-15", "end": "2025-11-05", "official": false,
-     "rules": [{"boards": ["Baseball"], "pattern": "台灣大賽|總冠軍|冠軍賽|封王|奪冠"}]},
-
-    {"id": "ws_2025", "name": "2025 MLB 世界大賽", "sport": "棒球", "kind": "聯賽事件", "priority": 2,
-     "start": "2025-10-24", "end": "2025-11-01", "official": true, "pre_days": 2, "post_days": 3,
-     "rules": [{"boards": ["MLB", "Baseball"], "pattern": "世界大賽|world series|\\bWS\\b|道奇|藍鳥|封王|G[1-7]\\b"}]},
-
-    {"id": "ao_2026", "name": "2026 澳網", "sport": "網球", "kind": "國際賽", "priority": 2,
-     "start": "2026-01-18", "end": "2026-02-01", "official": true,
-     "rules": [{"boards": ["*"], "pattern": "澳網|澳洲網球|australian open|\\bAO\\b"}]},
-
-    {"id": "winter_olympics_2026", "name": "2026 米蘭冬奧", "sport": "綜合", "kind": "國際賽", "priority": 1,
-     "start": "2026-02-06", "end": "2026-02-22", "official": true,
-     "rules": [{"boards": ["*"], "pattern": "冬奧|冬季奧運|冬季奧林匹克|milano|cortina|米蘭.{0,4}奧"},
-               {"boards": ["Olympics_ISG"], "pattern": "奧運|滑雪|滑冰|冰壺|雪橇|冰球|花式|速滑|olympic"}]},
-
-    {"id": "superbowl_2026", "name": "2026 超級盃 LX", "sport": "美式足球", "kind": "聯賽事件", "priority": 2,
-     "start": "2026-02-08", "end": "2026-02-08", "official": true,
-     "rules": [{"boards": ["*"], "pattern": "超級盃|super ?bowl|\\bSB ?(LX|60)\\b"}]},
-
-    {"id": "all_england_2026", "name": "2026 全英羽球公開賽", "sport": "羽球", "kind": "國際賽", "priority": 2,
-     "start": "2026-03-03", "end": "2026-03-08", "official": true,
-     "rules": [{"boards": ["*"], "pattern": "全英|all ?england"}]},
-
-    {"id": "wbc_2026", "name": "2026 世界棒球經典賽 WBC", "sport": "棒球", "kind": "國際賽", "priority": 1,
-     "start": "2026-03-05", "end": "2026-03-17", "official": true,
-     "rules": [{"boards": ["*"], "pattern": "WBC|經典賽"},
-               {"boards": ["Baseball", "MLB"], "pattern": "中華隊|台灣隊|東京巨蛋|日本隊|韓國隊|澳洲隊|捷克"}]},
-
-    {"id": "masters_golf_2026", "name": "2026 美國名人賽（高爾夫）", "sport": "高爾夫", "kind": "國際賽", "priority": 2,
-     "start": "2026-04-09", "end": "2026-04-12", "official": true,
-     "rules": [{"boards": ["Golf"], "pattern": "名人賽|masters|綠夾克"}]},
-
-    {"id": "thomas_uber_2026", "name": "2026 湯姆盃／尤伯盃", "sport": "羽球", "kind": "國際賽", "priority": 2,
-     "start": "2026-04-24", "end": "2026-05-03", "official": true,
-     "rules": [{"boards": ["*"], "pattern": "湯姆盃|尤伯盃|湯盃|尤盃|thomas ?cup|uber ?cup"}]},
-
-    {"id": "wttc_2026", "name": "2026 世界桌球團體錦標賽", "sport": "桌球", "kind": "國際賽", "priority": 2,
-     "start": "2026-04-28", "end": "2026-05-10", "official": true,
-     "rules": [{"boards": ["TableTennis"], "pattern": "世桌賽|世錦賽|世界桌球|世界錦標賽|團體賽|WTTC"}]},
-
-    {"id": "rg_2026", "name": "2026 法網", "sport": "網球", "kind": "國際賽", "priority": 2,
-     "start": "2026-05-24", "end": "2026-06-07", "official": true,
-     "rules": [{"boards": ["*"], "pattern": "法網|法國網球|法國公開賽|roland|\\bRG\\b"}]},
-
-    {"id": "ucl_final_2026", "name": "2026 歐冠決賽", "sport": "足球", "kind": "國際賽", "priority": 2,
-     "start": "2026-05-30", "end": "2026-05-30", "official": true, "pre_days": 3, "post_days": 3,
-     "rules": [{"boards": ["Soccer"], "pattern": "歐冠|UCL|champions league|決賽"}]},
-
-    {"id": "nba_finals_2026", "name": "2026 NBA 總冠軍賽", "sport": "籃球", "kind": "聯賽事件", "priority": 2,
-     "start": "2026-06-03", "end": "2026-06-21", "official": false, "pre_days": 2, "post_days": 5,
-     "rules": [{"boards": ["NBA"], "pattern": "總冠軍|冠軍賽|finals|FMVP|奪冠|封王|G[1-7]\\b"}]},
-
-    {"id": "fifa_wc_2026", "name": "2026 FIFA 世界盃足球賽", "sport": "足球", "kind": "國際賽", "priority": 1,
-     "start": "2026-06-11", "end": "2026-07-19", "official": true,
-     "rules": [{"boards": ["*"], "pattern": "世足|世界盃足球|FIFA ?世界盃|fifa world cup"},
-               {"boards": ["Soccer"], "pattern": "世界盃|world cup|\\bWC\\b|小組賽|16強|8強|四強|阿根廷|巴西|法國隊|德國隊|日本隊|美國隊|墨西哥"}]},
-
-    {"id": "wimbledon_2026", "name": "2026 溫網", "sport": "網球", "kind": "國際賽", "priority": 2,
-     "start": "2026-06-29", "end": "2026-07-12", "official": true,
-     "rules": [{"boards": ["*"], "pattern": "溫網|溫布頓|wimbledon"}]},
-
-    {"id": "bwf_wc_2026", "name": "2026 羽球世錦賽", "sport": "羽球", "kind": "國際賽", "priority": 2,
-     "start": "2026-08-17", "end": "2026-08-23", "official": false,
-     "rules": [{"boards": ["Badminton"], "pattern": "世錦賽|世界錦標賽|world championships?"}]},
-
-    {"id": "uso_2026", "name": "2026 美網", "sport": "網球", "kind": "國際賽", "priority": 2,
-     "start": "2026-08-30", "end": "2026-09-13", "official": false,
-     "rules": [{"boards": ["*"], "pattern": "美網|美國網球公開賽|us ?open|\\bUSO\\b"}]},
-
-    {"id": "asian_games_2026", "name": "2026 愛知・名古屋亞運", "sport": "綜合", "kind": "國際賽", "priority": 1,
-     "start": "2026-09-19", "end": "2026-10-04", "official": true,
-     "rules": [{"boards": ["*"], "pattern": "亞運|亞洲運動會|asian games|名古屋|愛知"},
-               {"boards": ["Badminton", "TableTennis", "Volleyball", "Tennis", "Golf", "basketballTW", "Baseball", "Soccer", "Olympics_ISG"],
-                "pattern": "中華隊|台灣隊|國家隊|金牌|銀牌|銅牌|奪牌"}]},
-
-    {"id": "cpbl_ts_2026", "name": "2026 中職台灣大賽", "sport": "棒球", "kind": "聯賽事件", "priority": 2,
-     "start": "2026-10-15", "end": "2026-11-05", "official": false,
-     "rules": [{"boards": ["Baseball"], "pattern": "台灣大賽|總冠軍|冠軍賽|封王|奪冠"}]},
-
-    {"id": "ws_2026", "name": "2026 MLB 世界大賽", "sport": "棒球", "kind": "聯賽事件", "priority": 2,
-     "start": "2026-10-23", "end": "2026-11-02", "official": false, "pre_days": 2, "post_days": 3,
-     "rules": [{"boards": ["MLB", "Baseball"], "pattern": "世界大賽|world series|\\bWS\\b|封王|G[1-7]\\b"}]}
-  ],
-  "topics": [
-    {"id": "live", "name": "賽況直播串", "pattern": "^\\s*\\[(live|LIVE|Live)\\]|\\blive\\b|直播|實況"},
-    {"id": "national", "name": "國家隊／國際賽", "pattern": "中華隊|台灣隊|國家隊|國手|奧運|亞運|世錦賽|經典賽|WBC|12強|世界盃|世足|亞洲盃"},
-    {"id": "postseason", "name": "季後賽／冠軍", "pattern": "季後賽|季后賽|playoffs?|總冠軍|冠軍賽|台灣大賽|世界大賽|finals|封王|奪冠|搶七"},
-    {"id": "transfer", "name": "交易／轉會／簽約", "pattern": "交易|trade|轉會|轉隊|簽約|續約|自由球員|\\bFA\\b|釋出|頂薪|合約"},
-    {"id": "injury", "name": "傷病", "pattern": "受傷|傷勢|傷兵|手術|報銷|\\bIL\\b|傷退|退賽|拉傷|撕裂"},
-    {"id": "awards", "name": "獎項／明星賽／選秀", "pattern": "MVP|新人王|賽揚|明星賽|全明星|選秀|狀元|金手套|最佳|年度"},
-    {"id": "media", "name": "轉播／票務／商業", "pattern": "轉播|收視|門票|售票|票價|搶票|贊助|版權|觀眾|進場"}
-  ]
+ "version": "1.1",
+ "updated": "2026-12-18",
+ "notes": "事件規則：標題符合 pattern、文章日期落在 [start-pre_days, end+post_days]、看板在 boards 內（* = 全部）才標註。同一篇符合多個事件時取 priority 數字最小者。official=false 的日期是近似值，分析時以資料推定實際高峰期並在圖上標「推定」。pattern 為 Python re，英文不分大小寫。",
+ "defaults": {
+  "pre_days": 7,
+  "post_days": 5
+ },
+ "events": [
+  {
+   "id": "premier12_2024",
+   "name": "2024 世界棒球12強",
+   "sport": "棒球",
+   "kind": "國際賽",
+   "priority": 1,
+   "start": "2024-11-09",
+   "end": "2024-11-24",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "*"
+     ],
+     "pattern": "12強|十二強|premier ?12|\\bP12\\b"
+    },
+    {
+     "boards": [
+      "Baseball",
+      "MLB"
+     ],
+     "pattern": "中華隊|台灣隊|東京巨蛋|冠軍|奪冠|封王|曾豪駒|陳傑憲|林家正|東京|曾總|預賽|複賽|超級循環|古巴|委內瑞拉|多明尼加|波多黎各|墨西哥|韓國隊|日本隊|美國隊|澳洲隊|荷蘭隊"
+    }
+   ]
+  },
+  {
+   "id": "wbcq_2025",
+   "name": "2025 WBC 資格賽（台北）",
+   "sport": "棒球",
+   "kind": "國際賽",
+   "priority": 1,
+   "start": "2025-02-21",
+   "end": "2025-02-25",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "*"
+     ],
+     "pattern": "WBC|經典賽"
+    },
+    {
+     "boards": [
+      "Baseball",
+      "MLB"
+     ],
+     "pattern": "中華隊|台灣隊|資格賽"
+    }
+   ]
+  },
+  {
+   "id": "nba_deadline_2025",
+   "name": "2025 NBA 交易大限（唐西奇交易）",
+   "sport": "籃球",
+   "kind": "聯賽事件",
+   "priority": 2,
+   "start": "2025-02-02",
+   "end": "2025-02-06",
+   "official": true,
+   "pre_days": 1,
+   "post_days": 3,
+   "rules": [
+    {
+     "boards": [
+      "NBA"
+     ],
+     "pattern": "交易|trade|luka|唐西奇|東契奇|doncic|大限|\\bAD\\b|一眉"
+    }
+   ]
+  },
+  {
+   "id": "superbowl_2025",
+   "name": "2025 超級盃 LIX",
+   "sport": "美式足球",
+   "kind": "聯賽事件",
+   "priority": 2,
+   "start": "2025-02-09",
+   "end": "2025-02-09",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "*"
+     ],
+     "pattern": "超級盃|super ?bowl|\\bSB ?(LIX|59)\\b"
+    }
+   ]
+  },
+  {
+   "id": "ao_2025",
+   "name": "2025 澳網",
+   "sport": "網球",
+   "kind": "國際賽",
+   "priority": 2,
+   "start": "2025-01-12",
+   "end": "2025-01-26",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "*"
+     ],
+     "pattern": "澳網|澳洲網球|australian open|\\bAO\\b"
+    },
+    {
+     "boards": [
+      "Tennis"
+     ],
+     "pattern": "大滿貫|grand ?slam"
+    }
+   ]
+  },
+  {
+   "id": "all_england_2025",
+   "name": "2025 全英羽球公開賽",
+   "sport": "羽球",
+   "kind": "國際賽",
+   "priority": 2,
+   "start": "2025-03-11",
+   "end": "2025-03-16",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "*"
+     ],
+     "pattern": "全英|all ?england"
+    }
+   ]
+  },
+  {
+   "id": "masters_golf_2025",
+   "name": "2025 美國名人賽（高爾夫）",
+   "sport": "高爾夫",
+   "kind": "國際賽",
+   "priority": 2,
+   "start": "2025-04-10",
+   "end": "2025-04-13",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "Golf"
+     ],
+     "pattern": "名人賽|masters|綠夾克"
+    }
+   ]
+  },
+  {
+   "id": "sudirman_2025",
+   "name": "2025 蘇迪曼盃",
+   "sport": "羽球",
+   "kind": "國際賽",
+   "priority": 2,
+   "start": "2025-04-27",
+   "end": "2025-05-04",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "*"
+     ],
+     "pattern": "蘇迪曼|sudirman"
+    }
+   ]
+  },
+  {
+   "id": "wmg_2025",
+   "name": "2025 雙北世壯運",
+   "sport": "綜合",
+   "kind": "國際賽",
+   "priority": 2,
+   "start": "2025-05-17",
+   "end": "2025-05-30",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "*"
+     ],
+     "pattern": "世壯運|世界壯年|masters games"
+    }
+   ]
+  },
+  {
+   "id": "wttc_2025",
+   "name": "2025 世界桌球錦標賽（個人賽）",
+   "sport": "桌球",
+   "kind": "國際賽",
+   "priority": 2,
+   "start": "2025-05-17",
+   "end": "2025-05-25",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "TableTennis"
+     ],
+     "pattern": "世桌賽|世錦賽|世界桌球|世界錦標賽|WTTC"
+    }
+   ]
+  },
+  {
+   "id": "rg_2025",
+   "name": "2025 法網",
+   "sport": "網球",
+   "kind": "國際賽",
+   "priority": 2,
+   "start": "2025-05-25",
+   "end": "2025-06-08",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "*"
+     ],
+     "pattern": "法網|法國網球|法國公開賽|roland|\\bRG\\b"
+    },
+    {
+     "boards": [
+      "Tennis"
+     ],
+     "pattern": "大滿貫|grand ?slam"
+    }
+   ]
+  },
+  {
+   "id": "ucl_final_2025",
+   "name": "2025 歐冠決賽",
+   "sport": "足球",
+   "kind": "國際賽",
+   "priority": 2,
+   "start": "2025-05-31",
+   "end": "2025-05-31",
+   "official": true,
+   "pre_days": 3,
+   "post_days": 3,
+   "rules": [
+    {
+     "boards": [
+      "WorldCup"
+     ],
+     "pattern": "歐冠|UCL|champions league|決賽|巴黎聖日耳曼|PSG|國際米蘭|國米"
+    }
+   ]
+  },
+  {
+   "id": "nba_finals_2025",
+   "name": "2025 NBA 總冠軍賽",
+   "sport": "籃球",
+   "kind": "聯賽事件",
+   "priority": 2,
+   "start": "2025-06-05",
+   "end": "2025-06-22",
+   "official": true,
+   "pre_days": 2,
+   "post_days": 3,
+   "rules": [
+    {
+     "boards": [
+      "NBA"
+     ],
+     "pattern": "總冠軍|總決賽|(?<![東西]區)冠軍賽|NBA finals|(?<!conference )finals|FMVP|(Finals|總冠軍).{0,4}G[1-7]\\b|奪冠|封王|雷霆|溜馬"
+    }
+   ]
+  },
+  {
+   "id": "cwc_2025",
+   "name": "2025 FIFA 世俱盃",
+   "sport": "足球",
+   "kind": "國際賽",
+   "priority": 2,
+   "start": "2025-06-14",
+   "end": "2025-07-13",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "*"
+     ],
+     "pattern": "世俱盃|世界俱樂部|club world cup|\\bCWC\\b"
+    }
+   ]
+  },
+  {
+   "id": "wimbledon_2025",
+   "name": "2025 溫網",
+   "sport": "網球",
+   "kind": "國際賽",
+   "priority": 2,
+   "start": "2025-06-30",
+   "end": "2025-07-13",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "*"
+     ],
+     "pattern": "溫網|溫布頓|wimbledon"
+    },
+    {
+     "boards": [
+      "Tennis"
+     ],
+     "pattern": "大滿貫|grand ?slam"
+    }
+   ]
+  },
+  {
+   "id": "fiba_asia_2025",
+   "name": "2025 FIBA 亞洲盃",
+   "sport": "籃球",
+   "kind": "國際賽",
+   "priority": 2,
+   "start": "2025-08-05",
+   "end": "2025-08-17",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "*"
+     ],
+     "pattern": "FIBA|男籃亞洲盃|亞洲盃男籃"
+    },
+    {
+     "boards": [
+      "basketballTW",
+      "NBA"
+     ],
+     "pattern": "亞洲盃|亞洲杯|asia ?cup|中華隊|台灣隊|男籃|國家隊"
+    }
+   ]
+  },
+  {
+   "id": "world_games_2025",
+   "name": "2025 成都世運",
+   "sport": "綜合",
+   "kind": "國際賽",
+   "priority": 2,
+   "start": "2025-08-07",
+   "end": "2025-08-17",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "*"
+     ],
+     "pattern": "世運|world games"
+    }
+   ]
+  },
+  {
+   "id": "bwf_wc_2025",
+   "name": "2025 羽球世錦賽",
+   "sport": "羽球",
+   "kind": "國際賽",
+   "priority": 2,
+   "start": "2025-08-25",
+   "end": "2025-08-31",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "Badminton"
+     ],
+     "pattern": "世錦賽|世界錦標賽|world championships?"
+    }
+   ]
+  },
+  {
+   "id": "uso_2025",
+   "name": "2025 美網",
+   "sport": "網球",
+   "kind": "國際賽",
+   "priority": 2,
+   "start": "2025-08-24",
+   "end": "2025-09-07",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "*"
+     ],
+     "pattern": "美網|美國網球公開賽|us ?open|\\bUSO\\b"
+    },
+    {
+     "boards": [
+      "Tennis"
+     ],
+     "pattern": "大滿貫|grand ?slam"
+    }
+   ]
+  },
+  {
+   "id": "vb_wc_2025",
+   "name": "2025 排球世錦賽（女 8/22–9/7、男 9/12–9/28）",
+   "sport": "排球",
+   "kind": "國際賽",
+   "priority": 2,
+   "start": "2025-08-22",
+   "end": "2025-09-28",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "Volleyball"
+     ],
+     "pattern": "世錦賽|世界錦標賽|world championships?|VWC"
+    }
+   ]
+  },
+  {
+   "id": "u18_2025",
+   "name": "2025 U18 世界盃棒球",
+   "sport": "棒球",
+   "kind": "國際賽",
+   "priority": 2,
+   "start": "2025-09-05",
+   "end": "2025-09-14",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "Baseball",
+      "MLB"
+     ],
+     "pattern": "U-?18|18U|青棒|世界盃"
+    }
+   ]
+  },
+  {
+   "id": "cpbl_ts_2025",
+   "name": "2025 中職台灣大賽",
+   "sport": "棒球",
+   "kind": "聯賽事件",
+   "priority": 2,
+   "start": "2025-10-15",
+   "end": "2025-11-05",
+   "official": false,
+   "rules": [
+    {
+     "boards": [
+      "Baseball"
+     ],
+     "pattern": "^(?!.*(U1\\d|U2\\d|少棒|青少棒|青棒|二軍)).*(台灣大賽|(兄弟|中信|樂天|桃猿|統一|獅|富邦|悍將|味全|龍|台鋼|雄鷹).{0,10}(封王|奪冠|總冠軍|冠軍賽))"
+    }
+   ]
+  },
+  {
+   "id": "ws_2025",
+   "name": "2025 MLB 世界大賽",
+   "sport": "棒球",
+   "kind": "聯賽事件",
+   "priority": 2,
+   "start": "2025-10-24",
+   "end": "2025-11-01",
+   "official": true,
+   "pre_days": 2,
+   "post_days": 3,
+   "rules": [
+    {
+     "boards": [
+      "MLB",
+      "Baseball"
+     ],
+     "pattern": "世界大賽|world series|\\bWS\\b|(道奇|藍鳥|大谷|山本).{0,15}(冠軍|奪冠|封王)"
+    }
+   ]
+  },
+  {
+   "id": "ao_2026",
+   "name": "2026 澳網",
+   "sport": "網球",
+   "kind": "國際賽",
+   "priority": 2,
+   "start": "2026-01-18",
+   "end": "2026-02-01",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "*"
+     ],
+     "pattern": "澳網|澳洲網球|australian open|\\bAO\\b"
+    },
+    {
+     "boards": [
+      "Tennis"
+     ],
+     "pattern": "大滿貫|grand ?slam"
+    }
+   ]
+  },
+  {
+   "id": "winter_olympics_2026",
+   "name": "2026 米蘭冬奧",
+   "sport": "綜合",
+   "kind": "國際賽",
+   "priority": 1,
+   "start": "2026-02-06",
+   "end": "2026-02-22",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "*"
+     ],
+     "pattern": "冬奧|冬季奧運|冬季奧林匹克|milano|cortina|米蘭.{0,4}奧"
+    },
+    {
+     "boards": [
+      "Olympics_ISG"
+     ],
+     "pattern": "奧運|滑雪|滑冰|冰壺|雪橇|冰球|花式|速滑|olympic"
+    }
+   ]
+  },
+  {
+   "id": "superbowl_2026",
+   "name": "2026 超級盃 LX",
+   "sport": "美式足球",
+   "kind": "聯賽事件",
+   "priority": 2,
+   "start": "2026-02-08",
+   "end": "2026-02-08",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "*"
+     ],
+     "pattern": "超級盃|super ?bowl|\\bSB ?(LX|60)\\b"
+    }
+   ]
+  },
+  {
+   "id": "all_england_2026",
+   "name": "2026 全英羽球公開賽",
+   "sport": "羽球",
+   "kind": "國際賽",
+   "priority": 2,
+   "start": "2026-03-03",
+   "end": "2026-03-08",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "*"
+     ],
+     "pattern": "全英|all ?england"
+    }
+   ]
+  },
+  {
+   "id": "wbc_2026",
+   "name": "2026 世界棒球經典賽 WBC",
+   "sport": "棒球",
+   "kind": "國際賽",
+   "priority": 1,
+   "start": "2026-03-05",
+   "end": "2026-03-17",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "*"
+     ],
+     "pattern": "WBC|經典賽"
+    },
+    {
+     "boards": [
+      "Baseball",
+      "MLB"
+     ],
+     "pattern": "中華隊|台灣隊|東京巨蛋|日本隊|韓國隊|澳洲隊|捷克|曾豪駒|曾峻岳|古林睿煬|陳傑憲|林家正|徐若熙"
+    }
+   ],
+   "pre_days": 14
+  },
+  {
+   "id": "masters_golf_2026",
+   "name": "2026 美國名人賽（高爾夫）",
+   "sport": "高爾夫",
+   "kind": "國際賽",
+   "priority": 2,
+   "start": "2026-04-09",
+   "end": "2026-04-12",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "Golf"
+     ],
+     "pattern": "名人賽|masters|綠夾克"
+    }
+   ]
+  },
+  {
+   "id": "thomas_uber_2026",
+   "name": "2026 湯姆盃／尤伯盃",
+   "sport": "羽球",
+   "kind": "國際賽",
+   "priority": 2,
+   "start": "2026-04-24",
+   "end": "2026-05-03",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "*"
+     ],
+     "pattern": "湯姆斯?盃|尤伯盃|優霸盃|湯優盃|湯尤盃|湯盃|湯杯|尤盃|thomas ?cup|uber ?cup"
+    }
+   ]
+  },
+  {
+   "id": "wttc_2026",
+   "name": "2026 世界桌球團體錦標賽",
+   "sport": "桌球",
+   "kind": "國際賽",
+   "priority": 2,
+   "start": "2026-04-28",
+   "end": "2026-05-10",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "TableTennis"
+     ],
+     "pattern": "世桌賽|世錦賽|世界桌球|世界錦標賽|團體賽|WTTC"
+    }
+   ]
+  },
+  {
+   "id": "rg_2026",
+   "name": "2026 法網",
+   "sport": "網球",
+   "kind": "國際賽",
+   "priority": 2,
+   "start": "2026-05-24",
+   "end": "2026-06-07",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "*"
+     ],
+     "pattern": "法網|法國網球|法國公開賽|roland|\\bRG\\b"
+    },
+    {
+     "boards": [
+      "Tennis"
+     ],
+     "pattern": "大滿貫|grand ?slam"
+    }
+   ]
+  },
+  {
+   "id": "ucl_final_2026",
+   "name": "2026 歐冠決賽",
+   "sport": "足球",
+   "kind": "國際賽",
+   "priority": 2,
+   "start": "2026-05-30",
+   "end": "2026-05-30",
+   "official": true,
+   "pre_days": 3,
+   "post_days": 3,
+   "rules": [
+    {
+     "boards": [
+      "WorldCup"
+     ],
+     "pattern": "歐冠|UCL|champions league|決賽"
+    }
+   ]
+  },
+  {
+   "id": "nba_finals_2026",
+   "name": "2026 NBA 總冠軍賽",
+   "sport": "籃球",
+   "kind": "聯賽事件",
+   "priority": 2,
+   "start": "2026-06-03",
+   "end": "2026-06-21",
+   "official": false,
+   "pre_days": 2,
+   "post_days": 5,
+   "rules": [
+    {
+     "boards": [
+      "NBA"
+     ],
+     "pattern": "總冠軍|總決賽|(?<![東西]區)冠軍賽|NBA finals|(?<!conference )finals|FMVP|(Finals|總冠軍).{0,4}G[1-7]\\b|奪冠|封王"
+    }
+   ]
+  },
+  {
+   "id": "fifa_wc_2026",
+   "name": "2026 FIFA 世界盃足球賽",
+   "sport": "足球",
+   "kind": "國際賽",
+   "priority": 1,
+   "start": "2026-06-11",
+   "end": "2026-07-19",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "*"
+     ],
+     "pattern": "世足|世界盃足球|FIFA ?世界盃|fifa world cup"
+    },
+    {
+     "boards": [
+      "WorldCup"
+     ],
+     "pattern": "世界盃|world cup|\\bWC\\b|小組賽|16強|8強|四強|阿根廷|巴西|法國隊|德國隊|日本隊|美國隊|墨西哥"
+    }
+   ]
+  },
+  {
+   "id": "wimbledon_2026",
+   "name": "2026 溫網",
+   "sport": "網球",
+   "kind": "國際賽",
+   "priority": 2,
+   "start": "2026-06-29",
+   "end": "2026-07-12",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "*"
+     ],
+     "pattern": "溫網|溫布頓|wimbledon"
+    },
+    {
+     "boards": [
+      "Tennis"
+     ],
+     "pattern": "大滿貫|grand ?slam"
+    }
+   ]
+  },
+  {
+   "id": "bwf_wc_2026",
+   "name": "2026 羽球世錦賽",
+   "sport": "羽球",
+   "kind": "國際賽",
+   "priority": 2,
+   "start": "2026-08-17",
+   "end": "2026-08-23",
+   "official": false,
+   "rules": [
+    {
+     "boards": [
+      "Badminton"
+     ],
+     "pattern": "世錦賽|世界錦標賽|world championships?"
+    }
+   ]
+  },
+  {
+   "id": "uso_2026",
+   "name": "2026 美網",
+   "sport": "網球",
+   "kind": "國際賽",
+   "priority": 2,
+   "start": "2026-08-30",
+   "end": "2026-09-13",
+   "official": false,
+   "rules": [
+    {
+     "boards": [
+      "*"
+     ],
+     "pattern": "美網|美國網球公開賽|us ?open|\\bUSO\\b"
+    },
+    {
+     "boards": [
+      "Tennis"
+     ],
+     "pattern": "大滿貫|grand ?slam"
+    }
+   ]
+  },
+  {
+   "id": "asian_games_2026",
+   "name": "2026 愛知・名古屋亞運",
+   "sport": "綜合",
+   "kind": "國際賽",
+   "priority": 1,
+   "start": "2026-09-19",
+   "end": "2026-10-04",
+   "official": true,
+   "rules": [
+    {
+     "boards": [
+      "*"
+     ],
+     "pattern": "亞運|亞洲運動會|asian games|名古屋|愛知"
+    },
+    {
+     "boards": [
+      "Badminton",
+      "TableTennis",
+      "Volleyball",
+      "Tennis",
+      "Golf",
+      "basketballTW",
+      "Baseball",
+      "WorldCup",
+      "Olympics_ISG"
+     ],
+     "pattern": "中華隊|金牌|銀牌|銅牌|奪牌"
+    }
+   ]
+  },
+  {
+   "id": "cpbl_ts_2026",
+   "name": "2026 中職台灣大賽",
+   "sport": "棒球",
+   "kind": "聯賽事件",
+   "priority": 2,
+   "start": "2026-10-15",
+   "end": "2026-11-05",
+   "official": false,
+   "rules": [
+    {
+     "boards": [
+      "Baseball"
+     ],
+     "pattern": "^(?!.*(U1\\d|U2\\d|少棒|青少棒|青棒|二軍)).*(台灣大賽|(兄弟|中信|樂天|桃猿|統一|獅|富邦|悍將|味全|龍|台鋼|雄鷹).{0,10}(封王|奪冠|總冠軍|冠軍賽))"
+    }
+   ]
+  },
+  {
+   "id": "ws_2026",
+   "name": "2026 MLB 世界大賽",
+   "sport": "棒球",
+   "kind": "聯賽事件",
+   "priority": 2,
+   "start": "2026-10-23",
+   "end": "2026-11-02",
+   "official": false,
+   "pre_days": 2,
+   "post_days": 3,
+   "rules": [
+    {
+     "boards": [
+      "MLB",
+      "Baseball"
+     ],
+     "pattern": "世界大賽|world series|\\bWS\\b|(道奇|大谷|山本).{0,15}(冠軍|奪冠|封王)"
+    }
+   ]
+  }
+ ],
+ "topics": [
+  {
+   "id": "live",
+   "name": "賽況直播串",
+   "pattern": "^\\s*\\[(live|LIVE|Live)\\]|\\blive\\b|直播|實況"
+  },
+  {
+   "id": "national",
+   "name": "國家隊／國際賽",
+   "pattern": "中華隊|台灣隊|國家隊|國手|奧運|亞運|世錦賽|經典賽|WBC|12強|世界盃|世足|亞洲盃"
+  },
+  {
+   "id": "postseason",
+   "name": "季後賽／冠軍",
+   "pattern": "季後賽|季后賽|playoffs?|總冠軍|冠軍賽|台灣大賽|世界大賽|finals|封王|奪冠|搶七"
+  },
+  {
+   "id": "transfer",
+   "name": "交易／轉會／簽約",
+   "pattern": "交易|trade|轉會|轉隊|簽約|續約|自由球員|\\bFA\\b|釋出|頂薪|合約"
+  },
+  {
+   "id": "injury",
+   "name": "傷病",
+   "pattern": "受傷|傷勢|傷兵|手術|報銷|\\bIL\\b|傷退|退賽|拉傷|撕裂"
+  },
+  {
+   "id": "awards",
+   "name": "獎項／明星賽／選秀",
+   "pattern": "MVP|新人王|賽揚|明星賽|全明星|選秀|狀元|金手套|最佳|年度"
+  },
+  {
+   "id": "media",
+   "name": "轉播／票務／商業",
+   "pattern": "轉播|收視|門票|售票|票價|搶票|贊助|版權|觀眾|進場"
+  }
+ ]
 }

@@ -1,0 +1,48 @@
+{
+  "estimate": {
+    "plan_requests": 207,
+    "plan_wall_seconds": 259.2,
+    "measured_sec_per_request": 1.25,
+    "avg_latency_ms": 838.7,
+    "fetch_requests": 8528,
+    "fetch_hours": 2.96,
+    "fetch_megabytes": 189.3,
+    "delay": 1.0,
+    "jitter": 0.5
+  },
+  "runs": {
+    "plan": {
+      "requests": 207,
+      "retries": 0,
+      "errors": 0,
+      "wall_seconds": 259.2,
+      "bytes": 4595071,
+      "avg_latency_ms": 838.7,
+      "sec_per_request": 1.25,
+      "cache_hits": 0,
+      "finished_at": "2026-12-17T23:12:36"
+    },
+    "fetch": {
+      "requests": 8410,
+      "retries": 10,
+      "errors": 0,
+      "wall_seconds": 10796.5,
+      "bytes": 193527186,
+      "avg_latency_ms": 841.1,
+      "sec_per_request": 1.28,
+      "cache_hits": 128,
+      "finished_at": "2026-12-18T02:12:33"
+    },
+    "verify": {
+      "requests": 110,
+      "retries": 0,
+      "errors": 0,
+      "wall_seconds": 136.0,
+      "bytes": 2733864,
+      "avg_latency_ms": 817.3,
+      "sec_per_request": 1.24,
+      "cache_hits": 0,
+      "finished_at": "2026-12-18T02:14:58"
+    }
+  }
+}
