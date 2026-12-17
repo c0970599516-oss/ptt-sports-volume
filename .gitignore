@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[oc]
+.venv/
+
+# 擷取快取與請求紀錄：只在本機，不提交
+cache/
+logs/
+# 去識別化鹽值：外洩就能反推帳號代號，絕不提交
+.salt
+# 含作者代號的完整明細只留本機；公開版 posts.csv.gz 不含作者欄
+data/processed/posts_full.csv.gz
+
+.DS_Store

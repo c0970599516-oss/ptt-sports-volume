@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PTT 運動看板聲量地圖</title>
+<meta name="description" content="PTT 各運動看板 2024-11 至 2026-11 的發文量、推噓數與國際賽事高峰分析，給運動媒體編輯台的情報摘要。">
+<link rel="stylesheet" href="site/index.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js" defer></script>
+<script src="site/index.js" defer></script>
+</head>
+<body>
+<header class="bbs-bar">
+  <div class="bbs-bar__inner">
+    <span class="bbs-tag">【運動看板聲量地圖】</span>
+    <span class="bbs-title">批踢踢實業坊 › 運動版群</span>
+    <nav class="bbs-nav" aria-label="章節">
+      <a href="#brief">情報摘要</a><a href="#boards">看板列表</a><a href="#trend">聲量走勢</a>
+      <a href="#season">季節性</a><a href="#events">國際賽事</a><a href="#spikes">異常高峰</a><a href="#method">方法與查證</a>
+    </nav>
+  </div>
+</header>
+
+<div id="synthetic-banner" class="banner" hidden>⚠ 這是合成的測試資料，不是 PTT 的真實數據。</div>
+
+<main>
+  <section class="hero">
+    <p class="kicker">運動媒體編輯台 · 年度選題參考</p>
+    <h1>明年多報導哪些運動？<br><span>先看 PTT 球迷把時間花在哪裡。</span></h1>
+    <p class="lede" id="hero-lede">資料載入中…</p>
+    <div class="stat-row" id="hero-stats"></div>
+  </section>
+
+  <section class="card scenario">
+    <div>
+      <h2 class="h-label">情境</h2>
+      <p>一家運動媒體想決定明年要多報導哪些運動。我們分析 PTT 各運動看板的討論聲量與季節變化，看哪些運動長期有人看、哪些只在國際賽時才熱起來，作為編輯台排定選題與人力的依據。</p>
+    </div>
+    <div>
+      <h2 class="h-label">主問題</h2>
+      <p>過去兩年，PTT 各運動相關看板（棒球、NBA、足球、羽球等）的<b>發文量</b>與<b>推噓數</b>如何隨賽季、國際賽事變化？</p>
+      <h2 class="h-label">子問題</h2>
+      <p>國際賽事（例如奧運、12 強）期間，<b>非主流運動</b>的看板是否出現短暫高峰？</p>
+    </div>
+  </section>
+
+  <section id="brief" class="card brief">
+    <h2>給編輯台的情報摘要</h2>
+    <p class="sub">數字由網頁直接從資料計算；解讀文字見每點後半。</p>
+    <ol id="brief-list" class="brief-list"></ol>
+    <div id="brief-editorial" class="editorial"></div>
+  </section>
+
+  <section id="boards" class="card">
+    <h2>看板列表：聲量排行</h2>
+    <p class="sub">點欄位標題可以排序。「推噓淨值」是列表頁顯示的推噓數合計（單篇上限 100，「爆」記 100），是推文量的保守代理指標。</p>
+    <div class="table-wrap"><table class="bbs-table" id="rank-table"></table></div>
+  </section>
+
+  <section id="trend" class="card">
+    <h2>聲量走勢與重大賽事</h2>
+    <div class="controls" role="group" aria-label="走勢圖篩選">
+      <div class="ctl"><span class="ctl-label">看板（最多 4 個）</span><div class="chips" id="board-chips"></div></div>
+      <div class="ctl"><span class="ctl-label">指標</span>
+        <div class="seg" id="metric-seg">
+          <button data-v="posts" class="on">發文量</button><button data-v="nrec">推噓淨值</button><button data-v="baoh">爆文</button>
+        </div></div>
+      <div class="ctl"><span class="ctl-label">時間粒度</span>
+        <div class="seg" id="gran-seg">
+          <button data-v="day">日</button><button data-v="week" class="on">週</button><button data-v="month">月</button>
+        </div></div>
+      <div class="ctl"><span class="ctl-label">刻度</span>
+        <div class="seg" id="scale-seg">
+          <button data-v="abs" class="on">實際值</button><button data-v="idx">指數（中位數=100）</button>
+        </div></div>
+      <div class="ctl"><span class="ctl-label">賽事標記</span>
+        <div class="seg" id="event-seg">
+          <button data-v="related" class="on">相關賽事</button><button data-v="intl">國際賽</button><button data-v="all">全部</button><button data-v="none">不標</button>
+        </div></div>
+    </div>
+    <p class="hint" id="trend-hint"></p>
+    <div class="chart" id="trend-chart" style="height:440px" role="img" aria-label="各看板聲量時間序列"></div>
+    <details class="table-view"><summary>表格檢視（目前選取看板的月資料）</summary><div id="trend-table" class="table-wrap"></div></details>
+  </section>
+
+  <section id="season" class="card">
+    <h2>季節性：每個月份比全年平均熱多少</h2>
+    <p class="sub">數值 = 該月份日均發文 ÷ 研究期間日均發文（1.0 = 平均；2024-11 至 2026-11 的同月份合併計算）。顏色越亮越熱。</p>
+    <div class="chart" id="season-chart" style="height:460px" role="img" aria-label="看板 × 月份季節指數熱圖"></div>
+    <div class="table-wrap"><table class="bbs-table compact" id="season-table"></table></div>
+  </section>
+
+  <section id="events" class="card">
+    <h2>子問題：國際賽事期間，非主流看板有沒有短暫高峰？</h2>
+    <p class="sub" id="events-method"></p>
+    <div class="controls">
+      <div class="ctl"><span class="ctl-label">賽事</span>
+        <div class="seg" id="ev-kind-seg"><button data-v="intl" class="on">國際賽</button><button data-v="all">全部</button></div></div>
+      <div class="ctl"><span class="ctl-label">看板</span>
+        <div class="seg" id="ev-tier-seg"><button data-v="non" class="on">非主流</button><button data-v="all">全部</button></div></div>
+    </div>
+    <div class="legend-inline">
+      <span><i class="sym">▲</i> 短暫高峰（事後回落）</span><span><i class="sym">■</i> 高峰後維持</span><span><i class="sym dim">·</i> 無明顯變化</span><span class="muted">空白＝賽事與看板無關，不比較</span>
+    </div>
+    <div class="chart" id="impact-chart" style="height:560px" role="img" aria-label="賽事 × 看板 高峰倍數矩陣"></div>
+    <div id="impact-detail" class="detail"><p class="muted">點矩陣中的格子，看該賽事前後的每日發文。</p></div>
+    <details class="table-view"><summary>表格檢視（所有判定為高峰的組合）</summary><div id="impact-table" class="table-wrap"></div></details>
+  </section>
+
+  <section id="spikes" class="card">
+    <h2>異常高峰：資料自己找出來的爆量日</h2>
+    <p class="sub">不預設賽事，以前 28 天中位數為基準、穩健 z ≥ 4 且 ≥ 1.8 倍的日子連成一段；列出每段最高推噓的三個標題。</p>
+    <div class="chips" id="spike-chips"></div>
+    <div id="spike-list" class="spike-list"></div>
+  </section>
+
+  <section id="topics" class="card">
+    <h2>各板在聊什麼：標題主題占比</h2>
+    <p class="sub">依標題關鍵字（Skill 規則）判斷，一篇可屬多個主題；占比 = 含該主題的文章 ÷ 該板全部文章。</p>
+    <div class="table-wrap"><table class="bbs-table compact" id="topic-table"></table></div>
+  </section>
+
+  <section id="trends" class="card">
+    <h2>延伸挑戰：PTT 聲量 vs Google Trends</h2>
+    <div id="trends-body"></div>
+  </section>
+
+  <section id="method" class="card method">
+    <h2>方法、合規與查證</h2>
+    <div class="grid2">
+      <div>
+        <h3>資料來源與合規</h3>
+        <ul>
+          <li>來源：PTT 網頁版（www.ptt.cc）公開看板的<b>列表頁</b>；只取標題、發文時間、推噓數、作者代號。</li>
+          <li>robots.txt（2026-12-17 快照）：一般爬蟲 <code>Allow: /</code>、<code>ai-train=no</code>；並且明確封鎖 Claude 等 AI 代理。因此擷取由研究者本人在自己的電腦執行，AI 只負責寫程式與分析，不直接連 PTT。</li>
+          <li>四件必做事：<b>節流</b>（單執行緒，每次間隔 1–1.5 秒）、<b>重試</b>（逾時/429/5xx 指數退避，最多 5 次）、<b>快取</b>（只存解析後的欄位，可中斷續跑）、<b>紀錄</b>（每個請求一行 log 與每次執行統計）。</li>
+        </ul>
+        <h3>隱私（W11）</h3>
+        <ul>
+          <li>帳號 ID 一律以 HMAC-SHA256（秘密鹽值只在本機）轉成代號，原始 ID 不落地。</li>
+          <li>刪文標題中的帳號直接丟棄；[公告]、[板務] 等標題常列出處分帳號，擷取時就遮蔽。</li>
+          <li>不保存內文與推文內容；查證時文章頁只解析時間和推/噓/→ 的數量。</li>
+          <li>公開的明細檔不含作者欄；作者代號只用來在本機算「月參與帳號數」。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>成本估算（W06）</h3>
+        <div id="cost-box"></div>
+        <h3>必做查證：每板抽 10 篇與網頁核對</h3>
+        <div id="verify-box"></div>
+        <h3>事件標註抽查（Subagent）</h3>
+        <div id="audit-box"></div>
+        <h3>資料品質</h3>
+        <div id="quality-box"></div>
+      </div>
+    </div>
+    <h3>限制</h3>
+    <ul>
+      <li>PTT 使用者偏向台灣年輕男性族群，聲量≠全體閱聽眾興趣；要搭配收視與站內流量資料。</li>
+      <li>列表頁推噓數最高顯示「爆」（≥100），大文的互動被低估；推噓淨值是推文量的保守下限。</li>
+      <li>只看到「現在還在」的文章：被刪除的文章只能計數，無法看標題。</li>
+      <li>事件標註只用標題，偏向高精確、低召回；高峰判定不依賴標註。</li>
+      <li>研究期間只有兩年，每個月份只出現 2–3 次，季節性結論容易受單一賽事影響（例如 2026 年 2 月同時有冬奧與農曆春節）。</li>
+    </ul>
+    <p class="links">交付文件：<a href="docs/PRD_PTT運動看板聲量地圖.md">PRD 規劃書</a> · <a href="CLAUDE.md">CLAUDE.md</a> · <a href=".claude/skills/ptt-event-tagging/SKILL.md">事件標註 Skill</a> · <a href="docs/查證紀錄.md">查證紀錄</a> · <a href="https://github.com/c0970599516-oss/ptt-sports-volume">GitHub 原始碼</a></p>
+  </section>
+</main>
+<footer class="bbs-foot"><span id="foot-meta"></span></footer>
+<div id="tip" class="tip" hidden></div>
+</body>
+</html>
