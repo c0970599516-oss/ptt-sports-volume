@@ -1,0 +1,17 @@
+{
+ "round": 6,
+ "date": "2026-12-18",
+ "rules_version": "1.4",
+ "seed": null,
+ "scope": "足球：v1.3→v1.4 標註變動全數（新增 26、移除 8）",
+ "sample": 34,
+ "tagged_checked": 26,
+ "precision": 1.0,
+ "removed": 8,
+ "removed_correct": 8,
+ "untagged_checked": 0,
+ "missed": null,
+ "miss_rate": null,
+ "passed": null,
+ "note": "只驗收這次規則變動，不重算漏標率。新增 26 篇全部應標，移除 8 篇全部正確。弱字（這場、轉播…）只在 WorldCup 板、世界盃窗口內生效。"
+}

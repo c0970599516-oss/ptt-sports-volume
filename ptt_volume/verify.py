@@ -86,11 +86,13 @@ def main():
         rows.append(row)
         print(f"  {r['board']:<13} {r['aid']}  時間:{row['time_result']}  推噓:{row['nrec_result']}")
     s = f.summary({"sampled": len(rows), "offline": args.offline})
-    if not s["requests"]:  # 全部讀快取時，報告沿用最近一次真正連網核對的統計
-        runs = [json.loads(x) for x in (LOG_DIR / "runs.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
-        net = [r for r in runs if r.get("run") == "verify" and r.get("requests")]
-        if net:
-            s = dict(net[-1], note="報告由快取重產")
+    # 報告寫「累計」連網核對統計：快取裡的文章頁來自先前真正連網的核對（例如主擷取後再補抓新看板）
+    runs = [json.loads(x) for x in (LOG_DIR / "runs.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+    net = [r for r in runs if r.get("run") == "verify" and r.get("requests")]
+    if net:
+        s = dict(s, requests=sum(r["requests"] for r in net),
+                 wall_seconds=round(sum(r.get("wall_seconds") or 0 for r in net), 1),
+                 passes=len(net), finished_at=net[-1].get("finished_at"))
     out = pd.DataFrame(rows)
     out.to_csv(PROCESSED_DIR / "verify_sample.csv", index=False)
     write_report(out, s, args)
@@ -103,7 +105,7 @@ def write_report(out: pd.DataFrame, s: dict, args) -> None:
     lines = [
         "# 必做查證紀錄：每板抽 10 篇與網頁核對", "",
         f"- 核對時間：{s.get('finished_at', f'{datetime.now():%Y-%m-%dT%H:%M}')[:16].replace('T', ' ')}；抽樣：每板 {args.n} 篇、隨機種子 {args.seed}（可重現）",
-        f"- 請求：{s['requests']} 次、耗時 {s['wall_seconds']} 秒；只解析時間與推/噓/→ 數量，不保存內文",
+        f"- 請求：累計 {s['requests']} 次、耗時 {s['wall_seconds']} 秒" + (f"（分 {s['passes']} 次執行，之後的執行只對新抽到的文章連網）" if s.get('passes', 1) > 1 else "") + "；只解析時間與推/噓/→ 數量，不保存內文",
         "- 判定規則：時間差 ≤ 60 秒為一致；推噓數換成列表頁顯示規則後相同為一致，差 ≤ 2 為小差異（原因見文末「差異逐篇說明」）", "",
         "## 總結", "",
         f"| 項目 | 一致 | 小差異 | 不一致 | 無法核對 |", "|---|---|---|---|---|",

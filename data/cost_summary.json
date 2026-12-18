@@ -10,39 +10,85 @@
     "delay": 1.0,
     "jitter": 0.5
   },
+  "estimate_addons": [
+    {
+      "plan_requests": 18,
+      "plan_wall_seconds": 23.0,
+      "measured_sec_per_request": 1.28,
+      "avg_latency_ms": 813.2,
+      "fetch_requests": 132,
+      "fetch_hours": 0.05,
+      "fetch_megabytes": 3.1,
+      "delay": 1.0,
+      "jitter": 0.5,
+      "boards": [
+        "WorldCup"
+      ]
+    }
+  ],
   "runs": {
     "plan": {
-      "requests": 207,
+      "requests": 225,
       "retries": 0,
       "errors": 0,
-      "wall_seconds": 259.2,
-      "bytes": 4595071,
-      "avg_latency_ms": 838.7,
-      "sec_per_request": 1.25,
-      "cache_hits": 0,
-      "finished_at": "2026-12-17T23:12:36"
+      "wall_seconds": 282.2,
+      "bytes": 5014742,
+      "passes": [
+        {
+          "requests": 207,
+          "wall_seconds": 259.2,
+          "finished_at": "2026-12-17T23:12:36"
+        },
+        {
+          "requests": 18,
+          "wall_seconds": 23.0,
+          "finished_at": "2026-12-18T10:35:48"
+        }
+      ],
+      "finished_at": "2026-12-18T10:35:48",
+      "sec_per_request": 1.25
     },
     "fetch": {
-      "requests": 8410,
+      "requests": 8530,
       "retries": 10,
       "errors": 0,
-      "wall_seconds": 10796.5,
-      "bytes": 193527186,
-      "avg_latency_ms": 841.1,
-      "sec_per_request": 1.28,
-      "cache_hits": 128,
-      "finished_at": "2026-12-18T02:12:33"
+      "wall_seconds": 10946.1,
+      "bytes": 196326731,
+      "passes": [
+        {
+          "requests": 8410,
+          "wall_seconds": 10796.5,
+          "finished_at": "2026-12-18T02:12:33"
+        },
+        {
+          "requests": 120,
+          "wall_seconds": 149.6,
+          "finished_at": "2026-12-18T10:38:18"
+        }
+      ],
+      "finished_at": "2026-12-18T10:38:18",
+      "sec_per_request": 1.28
     },
     "verify": {
-      "requests": 110,
+      "requests": 120,
       "retries": 0,
       "errors": 0,
-      "wall_seconds": 136.0,
-      "bytes": 2733864,
-      "avg_latency_ms": 817.3,
-      "sec_per_request": 1.24,
-      "cache_hits": 0,
-      "finished_at": "2026-12-18T02:14:58"
+      "wall_seconds": 148.2,
+      "bytes": 2947069,
+      "passes": [
+        {
+          "requests": 110,
+          "wall_seconds": 136.0,
+          "finished_at": "2026-12-18T02:14:58"
+        },
+        {
+          "requests": 10,
+          "wall_seconds": 12.2,
+          "finished_at": "2026-12-18T10:38:38"
+        }
+      ],
+      "finished_at": "2026-12-18T10:38:38",
+      "sec_per_request": 1.23
     }
   }
 }

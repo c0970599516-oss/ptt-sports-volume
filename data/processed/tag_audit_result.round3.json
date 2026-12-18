@@ -1,0 +1,611 @@
+{
+ "round": 3,
+ "sample": 225,
+ "tagged_checked": 75,
+ "precision": 0.96,
+ "untagged_checked": 129,
+ "missed": 59,
+ "miss_rate": 0.457,
+ "miss_rate_worldcup_board": 0.889,
+ "miss_rate_other_boards": 0.147,
+ "unsure": 21,
+ "notes": [
+  "有標註 76 列：正確 72、誤標 3（170/174/205，皆為邊界案例：談 2046 主辦、未來合辦、2006 年歷史）、無法判斷 1（49「世界盃中，你心中最難忘的一幕」分不出本屆或歷屆）。cwc_2025 4 列、asian_games_2026 1 列、superbowl_2026 1 列（175）皆正確。",
+  "WorldCup 板未標 70 列：漏標 48、正確未標 6（15/79/99/159/186/225）、無法判斷 16（含 9 列「（標題已遮蔽）」公告，另 9/47/84/116/125/129/151）。漏標率 48/54=0.889，遠超 0.15 門檻。主因：fifa_wc_2026 的 WorldCup 板 pattern 只有「法國隊|德國隊|日本隊|美國隊」帶「隊」字、國名清單只有 5 國、沒有 32 強／分組／LIVE／世界杯 寫法。",
+  "其他看板未標 79 列：漏標 11、正確未標 64（basketballTW 的男籃世界盃資格賽、Baseball 的 WBSC 女棒/U12/U18 世界盃都正確未標）、無法判斷 4（33/172 梅西喬科維奇同框、35 卡總挺西班牙、61 納達爾談阿根廷）。漏標率 11/75=0.147，剛好低於門檻。",
+  "precision 0.960 達標；整體漏標率 0.457 未達標（主要是 WorldCup 板）。依 rule_changes 第 1~5、9 條修改後，樣本估計可修正 51 列，WorldCup 板漏標降到 6/54≈0.11、其他看板 2/75≈0.03、整體 8/129≈0.06，且在樣本中不新增誤標。",
+  "日期視窗：fifa_wc_2026 為 2026-06-04～07-24，07-25/26 的文章本來就不會被標（樣本中 99、51 這兩列與世界盃無關，不受影響）。"
+ ],
+ "errors": [
+  {
+   "title": "Re: [討論] 恭喜西班牙進入了二冠俱樂部！",
+   "board": "WorldCup",
+   "date": "2026-07-20",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  },
+  {
+   "title": "[新聞] 墨西哥明戰世界盃強敵英格蘭！魔神龍綠衣",
+   "board": "Baseball",
+   "date": "2026-07-05",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第5條後半：非 WorldCup/basketballTW 看板加「世界盃＋足球國名」組合規則"
+  },
+  {
+   "title": "[新聞] 怒轟裁判有夠雙標 瑞士前鋒噴：論假摔阿",
+   "board": "WorldCup",
+   "date": "2026-07-12",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  },
+  {
+   "title": "[新聞] 魔神龍揪團早起看世界盃！預測墨西哥1",
+   "board": "Baseball",
+   "date": "2026-07-05",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第5條後半：非 WorldCup/basketballTW 看板加「世界盃＋足球國名」組合規則"
+  },
+  {
+   "title": "[新聞] 山本由伸心繫日本足球！盼親自觀戰：期",
+   "board": "Baseball",
+   "date": "2026-06-28",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "無安全 pattern，接受漏標"
+  },
+  {
+   "title": "[NFL!] 世界盃中場秀跟超級盃相比",
+   "board": "NFL",
+   "date": "2026-07-20",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第5條前半：NFL 板加 世界[盃杯]"
+  },
+  {
+   "title": "[討論] 英格蘭挪威這把是板凳深度的試煉嗎",
+   "board": "WorldCup",
+   "date": "2026-07-12",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  },
+  {
+   "title": "[問題] 法國這麼強，有弱點嗎？",
+   "board": "WorldCup",
+   "date": "2026-07-02",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  },
+  {
+   "title": "[新聞] 多場館為世界盃鋪天然草，多名NFL球員：",
+   "board": "NFL",
+   "date": "2026-07-18",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第5條前半：NFL 板加 世界[盃杯]"
+  },
+  {
+   "title": "[討論] Rodri如果沒受大傷西班牙就無敵了吧?",
+   "board": "WorldCup",
+   "date": "2026-07-15",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  },
+  {
+   "title": "[分享] 克羅埃西亞總教練Zlatko Dalic卸任",
+   "board": "WorldCup",
+   "date": "2026-07-08",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  },
+  {
+   "title": "[分享] 德國民調44%要教練下台 諾伊爾最令人失望",
+   "board": "WorldCup",
+   "date": "2026-07-05",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  },
+  {
+   "title": "[新聞] MLB｜夢幻連動！英格蘭世界盃國家隊造",
+   "board": "Baseball",
+   "date": "2026-06-19",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第5條後半：非 WorldCup/basketballTW 看板加「世界盃＋足球國名」組合規則"
+  },
+  {
+   "title": "[討論] 南韓根本控分大師",
+   "board": "WorldCup",
+   "date": "2026-06-25",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  },
+  {
+   "title": "Re: [討論] 4:0勝！日本行，為什麼台灣不行？！",
+   "board": "WorldCup",
+   "date": "2026-06-21",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  },
+  {
+   "title": "[新聞] 伊朗呼籲國際足總 別再讓主辦國以相同",
+   "board": "WorldCup",
+   "date": "2026-06-27",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  },
+  {
+   "title": "[新聞]本屆至今100場比賽，現場觀眾總計6527410人",
+   "board": "WorldCup",
+   "date": "2026-07-13",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第4條：WorldCup 板加 本屆|這屆|決賽|冠軍戰|季軍戰"
+  },
+  {
+   "title": "[討論] 久保建英左膝受傷可能缺席突尼西亞戰",
+   "board": "WorldCup",
+   "date": "2026-06-19",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  },
+  {
+   "title": "[新聞] 剛果21歲小將狂言「C羅老了」！ 曝防守",
+   "board": "WorldCup",
+   "date": "2026-06-18",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  },
+  {
+   "title": "[新聞]都是3-2取勝!德約晉級後轉發自己和梅西合照",
+   "board": "Tennis",
+   "date": "2026-07-09",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "wimbledon_2026",
+   "fix": "第9條：wimbledon_2026 的 Tennis 規則加 晉級|N強"
+  },
+  {
+   "title": "Re: [討論] 你是日本教練會鐵桶到最後嗎",
+   "board": "WorldCup",
+   "date": "2026-06-30",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  },
+  {
+   "title": "[討論] 英格蘭10人打11人，為什麼還贏？",
+   "board": "WorldCup",
+   "date": "2026-07-06",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  },
+  {
+   "title": "[心得] 西班牙本屆世界杯零失球",
+   "board": "WorldCup",
+   "date": "2026-07-07",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第3條：世界盃→世界[盃杯]"
+  },
+  {
+   "title": "[LIVE] [Group H] 沙烏地阿拉伯 VS 烏拉圭",
+   "board": "WorldCup",
+   "date": "2026-06-16",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第2條：WorldCup 板加 \\[live\\]（也被第1條國名命中）"
+  },
+  {
+   "title": "[LIVE] [32強] 英格蘭 VS 剛果民主",
+   "board": "WorldCup",
+   "date": "2026-07-01",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第2條：WorldCup 板加 \\[live\\]（也被第1條國名命中）"
+  },
+  {
+   "title": "[討論] 如果C羅替補上場有貢獻能解套嗎",
+   "board": "WorldCup",
+   "date": "2026-07-07",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第6條（選用，有副作用）：WorldCup 板加球員名 C羅/梅西"
+  },
+  {
+   "title": "[新聞] C羅：退出國家隊？我不會在頭腦發熱時決定",
+   "board": "WorldCup",
+   "date": "2026-07-07",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第6條（選用，有副作用）：WorldCup 板加球員名 C羅/梅西"
+  },
+  {
+   "title": "[新聞] 充滿爭議的判決！　德國延長賽進球卻被判",
+   "board": "WorldCup",
+   "date": "2026-06-30",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  },
+  {
+   "title": "[Live] [32強] 葡萄牙 VS. 克羅埃西亞",
+   "board": "WorldCup",
+   "date": "2026-07-03",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第2條：WorldCup 板加 \\[live\\]（也被第1條國名命中）"
+  },
+  {
+   "title": "[討論] 本屆最大贏家是不是羅哥?",
+   "board": "WorldCup",
+   "date": "2026-07-20",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第4條：WorldCup 板加 本屆|這屆|決賽|冠軍戰|季軍戰"
+  },
+  {
+   "title": "Re: [討論] 挪威索洛特這球沒傳以左腳球員難嗎？",
+   "board": "WorldCup",
+   "date": "2026-07-14",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  },
+  {
+   "title": "[新聞] 韓媒怒控主場哨太扯！李剛仁遭粗暴放倒",
+   "board": "WorldCup",
+   "date": "2026-06-19",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  },
+  {
+   "title": "[討論] J/K/L組晉級情勢(含分組三&淘汰賽狀況)",
+   "board": "WorldCup",
+   "date": "2026-06-27",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第2條：WorldCup 板加 32強|[A-L]組|group [a-l]"
+  },
+  {
+   "title": "[新聞] MLB勇士球星世界盃棄美國！倒戈改挺英格蘭　兩首應援曲就被",
+   "board": "Baseball",
+   "date": "2026-07-06",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第5條後半：非 WorldCup/basketballTW 看板加「世界盃＋足球國名」組合規則"
+  },
+  {
+   "title": "Re: [新聞] 亞馬爾：實際上沒有隊能和西班牙平起平坐",
+   "board": "WorldCup",
+   "date": "2026-07-20",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  },
+  {
+   "title": "Re: [討論] 日本球迷今年是不是不太開心？",
+   "board": "WorldCup",
+   "date": "2026-06-30",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  },
+  {
+   "title": "Re: [討論] 為何梅西落後兩分還能踢這麼好",
+   "board": "WorldCup",
+   "date": "2026-07-08",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第6條（選用，有副作用）：WorldCup 板加球員名 C羅/梅西"
+  },
+  {
+   "title": "[分享] 蘇格蘭足球迷將足球應援帶入芬威球場",
+   "board": "Baseball",
+   "date": "2026-06-16",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "無安全 pattern，接受漏標"
+  },
+  {
+   "title": "[新聞] 斯卡洛尼：梅西最後1場國家隊比賽？他總給",
+   "board": "WorldCup",
+   "date": "2026-07-18",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第6條（選用，有副作用）：WorldCup 板加球員名 C羅/梅西"
+  },
+  {
+   "title": "[LIVE] [Group I] Norway vs France",
+   "board": "WorldCup",
+   "date": "2026-06-27",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第2條：WorldCup 板加 \\[live\\] 或 group [a-l]（英文隊名，第1條救不到）"
+  },
+  {
+   "title": "[新聞] 缺席西班牙團隊訓練 亞馬爾、波洛驚傳傷情",
+   "board": "WorldCup",
+   "date": "2026-07-17",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  },
+  {
+   "title": "[討論] 邦交國巴拉圭 雖敗猶榮",
+   "board": "WorldCup",
+   "date": "2026-07-05",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  },
+  {
+   "title": "[分享] 因世界盃開幕道奇隊球員用足球顛球",
+   "board": "Baseball",
+   "date": "2026-06-12",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第5條後半：非 WorldCup/basketballTW 看板加「世界盃＋足球國名」組合規則"
+  },
+  {
+   "title": "[新聞]世界盃結束「天然草皮」要拆了 NFL球員不滿",
+   "board": "NFL",
+   "date": "2026-07-21",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第5條前半：NFL 板加 世界[盃杯]"
+  },
+  {
+   "title": "[新聞] 睽違40年！日本有意爭取2046主辦世界盃，",
+   "board": "WorldCup",
+   "date": "2026-06-13",
+   "got": "fifa_wc_2026",
+   "issue": "誤標",
+   "should_be": "（不標）",
+   "fix": "談的是 2046 世界盃主辦權，不是 2026 賽事（邊界案例）；可把 WorldCup 板的「世界盃」改成「(?<!主辦)世界[盃杯]」，或接受"
+  },
+  {
+   "title": "[討論] 維德角第一次參賽就晉級",
+   "board": "WorldCup",
+   "date": "2026-06-27",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  },
+  {
+   "title": "[新聞] 連兩戰遇對手烏龍球！美國不可思議地主靈",
+   "board": "WorldCup",
+   "date": "2026-06-20",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  },
+  {
+   "title": "[討論] 川普回應FIFA主席建議美中合辦WC",
+   "board": "WorldCup",
+   "date": "2026-07-18",
+   "got": "fifa_wc_2026",
+   "issue": "誤標",
+   "should_be": "（不標）",
+   "fix": "談未來世界盃美中合辦，非 2026 賽事（邊界案例：川普為主辦國元首，發言於賽期）；可把 \\bWC\\b 改成「(?<!合辦)\\bWC\\b」，或接受"
+  },
+  {
+   "title": "[新聞] 梅西想勸架竟遭埃及教練怒飆Fk you　還比",
+   "board": "WorldCup",
+   "date": "2026-07-08",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  },
+  {
+   "title": "[新聞] 韓國危險了！「3大劇本全落空」網轟：",
+   "board": "WorldCup",
+   "date": "2026-06-26",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  },
+  {
+   "title": "[新聞] 韓國陷晉級危機！球迷怒火延燒 超商怒貼",
+   "board": "WorldCup",
+   "date": "2026-06-26",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  },
+  {
+   "title": "[新聞] 姆巴佩踢挪威會首發，他想和梅西競爭金靴",
+   "board": "WorldCup",
+   "date": "2026-06-23",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  },
+  {
+   "title": "[Live] [Group F] 荷蘭 VS 日本",
+   "board": "WorldCup",
+   "date": "2026-06-15",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第2條：WorldCup 板加 \\[live\\]（也被第1條國名命中）"
+  },
+  {
+   "title": "[新聞] 穆里尼奧:希望皇馬球員出局，7:1不該存在",
+   "board": "WorldCup",
+   "date": "2026-06-26",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "無安全 pattern，接受漏標"
+  },
+  {
+   "title": "[問題] 有沒有任何突破西班牙防守的方法？",
+   "board": "WorldCup",
+   "date": "2026-07-20",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  },
+  {
+   "title": "[討論] 2006年世界盃是不是足球歷史上星光度最高的世界盃?",
+   "board": "WorldCup",
+   "date": "2026-07-10",
+   "got": "fifa_wc_2026",
+   "issue": "誤標",
+   "should_be": "（不標）",
+   "fix": "談 2006 年世界盃歷史（邊界案例）；可在「世界盃」前加「(?<!0\\d年)(?<![13-9]\\d年)」排除非 2026 年份，或接受"
+  },
+  {
+   "title": "[LIVE] [Group L] 克羅埃西亞 VS 迦納",
+   "board": "WorldCup",
+   "date": "2026-06-28",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第2條：WorldCup 板加 \\[live\\]（也被第1條國名命中）"
+  },
+  {
+   "title": "Re: [討論] 世界杯擴編成48比較好看嗎？",
+   "board": "WorldCup",
+   "date": "2026-06-25",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第3條：世界盃→世界[盃杯]"
+  },
+  {
+   "title": "[討論] 法國這場是不是能健康離開球場就好",
+   "board": "WorldCup",
+   "date": "2026-07-05",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  },
+  {
+   "title": "[新聞] C羅首戰迷航數據掛零！賽後沉重發文：",
+   "board": "WorldCup",
+   "date": "2026-06-18",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第6條（選用，有副作用）：WorldCup 板加球員名 C羅/梅西"
+  },
+  {
+   "title": "[討論] 這屆決賽沒看，錯過二十年？",
+   "board": "WorldCup",
+   "date": "2026-07-20",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第4條：WorldCup 板加 本屆|這屆|決賽|冠軍戰|季軍戰"
+  },
+  {
+   "title": "[討論] 不假摔吃牌瑞士是能桶120分鐘到PK的吧",
+   "board": "WorldCup",
+   "date": "2026-07-12",
+   "got": "",
+   "issue": "漏標",
+   "should_be": "fifa_wc_2026",
+   "fix": "第1條：WorldCup 板改用不帶「隊」的國名並補參賽國"
+  }
+ ],
+ "rule_changes": [
+  "1. fifa_wc_2026 的 WorldCup 板規則：把「法國隊|德國隊|日本隊|美國隊」換成不帶「隊」的國名，並擴充參賽國：西班牙|英格蘭|法國|德國|日本|韓國|南韓|韓媒|瑞士|挪威|葡萄牙|克羅埃西亞|巴拉圭|維德角|美國|伊朗|剛果|荷蘭|比利時|烏拉圭|沙烏地|迦納|突尼西亞|厄瓜多|埃及（最好一次補齊 48 國）。樣本中命中 36 列漏標（1,5,30,32,40,42,45,52,56,60,65,66,68,69,72,74,77,85,97,114,115,126,133,149,153,171,173,177,181,182,187,188,204,207,214,224），不新增誤標。注意「中國」「中華隊」不要加（79、99 不是世界盃）。",
+  "2. 同一條規則加輪次／分組：「32強|[A-L]組|group [a-l]\\b」，並加「\\[live\\]」（世界盃期間 WorldCup 板的 LIVE 串都是世界盃）。修正 7 列（74,77,97,119,148,188,207；其中 5 列也會被第 1 條救到，新增唯一修正 2 列：119、148（英文 Norway vs France））。",
+  "3. 同一條規則把「世界盃」改成「世界[盃杯]」，`*` 規則也改成「世足|世界[盃杯]足球|FIFA ?世界[盃杯]|fifa world cup」。修正 2 列（72,211）。不建議在 `*` 加「足球世界[盃杯]」：唯一命中的是 NBA 板 8「LBJ 生涯四次重大 FA 都發生在足球世界杯」，屬花邊、會變誤標。",
+  "4. 同一條規則加「本屆|這屆|決賽|冠軍戰|季軍戰」（ucl_final_2026 視窗只到 06-02，兩者日期不重疊；且 fifa 為 priority 1）。修正 4 列（63,72,111,219），唯一新增修正 3 列（63,111,219）。",
+  "5. 新增 boards=[\"NFL\"] 規則「世界[盃杯]」：NFL 板提到世界盃一定是足球世界盃（場館草皮、中場秀）。修正 3 列（29,38,169）。另新增 boards=[\"Baseball\",\"MLB\",\"NBA\",\"Tennis\",\"NFL\"] 規則「世界[盃杯].{0,12}(英格蘭|墨西哥|阿根廷|西班牙|法國|巴西|葡萄牙|德國|荷蘭|梅西|C羅)|(英格蘭|墨西哥|阿根廷|西班牙|法國|巴西|葡萄牙|德國|荷蘭|梅西|C羅).{0,12}世界[盃杯]|世界[盃杯]開幕」：修正 5 列（2,10,46,124,154），樣本中 Baseball 的女棒/U12/U18 世界盃不會誤中；但墨西哥也打棒球世界盃，若擔心可拿掉墨西哥（會少救 10）。basketballTW 不要套用（男籃世界盃資格賽）。",
+  "6. （選用，有副作用）WorldCup 板加球員名「梅西|C羅|姆巴佩|亞馬爾|久保|李剛仁」可再修正 5 列（78,83,134,141,218），但會誤中 15（梅西、C羅接班人 新4大天王）、225（為何 C羅不學梅西的踢法），84 也會被標；加「哈蘭德」會誤中 186（蜘蛛人邀約）。建議只加「久保|李剛仁」這類只會因國家隊出現的名字，或不加。",
+  "7. （選用）WorldCup 板加「國際足總|\\bFIFA\\b」：樣本只多救 60（第 1 條已救到），還會標到無法判斷的 84，效益低，不建議。",
+  "8. 誤標 3 列都是邊界案例（170 日本爭取 2046 主辦、174 美中合辦 WC、205 2006 年世界盃），precision 已 0.96，建議不動；若要排除，可把 WorldCup 板的「世界[盃杯]」寫成「(?<!主辦)(?<!0\\d年)(?<![13-9]\\d年)世界[盃杯]」、「\\bWC\\b」寫成「(?<!合辦)\\bWC\\b」，可修正 170、205（174 需 (?<!合辦)），共 3 列。tag_events.py 不支援 exclude 欄位，只能用 lookbehind。",
+  "9. （非足球）Tennis 板 67「德約晉級後轉發自己和梅西合照」應為 wimbledon_2026：在 wimbledon_2026 的 Tennis 規則加「晉級|[1-9]\\d?強|八強|四強」，修正 1 列；溫網視窗 06-22~07-17 不與法網/美網視窗重疊。",
+  "無法用 pattern 安全修正、建議接受的漏標 3 列：22（山本由伸心繫日本足球）、140（蘇格蘭足球迷在芬威球場）、195（穆里尼奧：希望皇馬球員出局）。"
+ ],
+ "date": "2026-12-18",
+ "rules_version": "1.1",
+ "seed": 20261219,
+ "scope": "足球：fifa_wc_2026 標註＋世界盃期間未標註（WorldCup 板與其他看板）",
+ "passed": false,
+ "adopted": [
+  "第 1 條（WorldCup 板國名去掉「隊」並補齊樣本出現的參賽國）",
+  "第 2 條（32強、A–L 組、group、[LIVE]）",
+  "第 3 條（世界[盃杯]）",
+  "第 4 條（本屆、這屆、決賽、冠軍戰、季軍戰）",
+  "第 5 條 (a) NFL 板「世界[盃杯]」",
+  "第 5 條 (b) 其他看板「世界盃＋足球國名／球星」組合規則，但不放墨西哥（墨西哥也打棒球世界盃）",
+  "第 6 條只採久保、李剛仁",
+  "第 9 條（溫網 Tennis 規則加 晉級／N強）"
+ ],
+ "not_adopted": [
+  "第 6 條其餘球員名（梅西、C羅、姆巴佩、亞馬爾）：會誤中其他年份或比較文",
+  "第 7 條（不加 FIFA、國際足總）",
+  "第 8 條（3 列邊界誤標不處理，precision 已 0.96）"
+ ]
+}

@@ -1,5 +1,5 @@
 {
-  "rules_version": "1.1",
+  "rules_version": "1.4",
   "events": [
     {
       "id": "premier12_2024",
@@ -83,17 +83,18 @@
       "start": "2026-06-11",
       "end": "2026-07-19",
       "official": true,
-      "tagged_posts": 10,
+      "tagged_posts": 1626,
       "boards": {
-        "Baseball": 5,
+        "WorldCup": 1608,
+        "Baseball": 10,
+        "NFL": 5,
         "NBA": 2,
-        "NFL": 2,
         "Tennis": 1
       },
-      "peak_date": "2026-06-20",
-      "peak_posts": 2,
-      "observed_start": "2026-06-20",
-      "observed_end": "2026-06-20"
+      "peak_date": "2026-07-20",
+      "peak_posts": 123,
+      "observed_start": "2026-06-19",
+      "observed_end": "2026-07-21"
     },
     {
       "id": "asian_games_2026",
@@ -103,7 +104,7 @@
       "start": "2026-09-19",
       "end": "2026-10-04",
       "official": true,
-      "tagged_posts": 482,
+      "tagged_posts": 483,
       "boards": {
         "Baseball": 189,
         "Olympics_ISG": 120,
@@ -112,7 +113,8 @@
         "Badminton": 22,
         "TableTennis": 12,
         "Golf": 10,
-        "Volleyball": 8
+        "Volleyball": 8,
+        "WorldCup": 1
       },
       "peak_date": "2026-09-27",
       "peak_posts": 42,
@@ -313,8 +315,14 @@
       "start": "2025-06-14",
       "end": "2025-07-13",
       "official": true,
-      "tagged_posts": 0,
-      "boards": {}
+      "tagged_posts": 4,
+      "boards": {
+        "WorldCup": 4
+      },
+      "peak_date": "2025-06-18",
+      "peak_posts": 1,
+      "observed_start": "2025-06-18",
+      "observed_end": "2025-07-14"
     },
     {
       "id": "wimbledon_2025",
@@ -497,10 +505,11 @@
       "start": "2026-02-08",
       "end": "2026-02-08",
       "official": true,
-      "tagged_posts": 25,
+      "tagged_posts": 26,
       "boards": {
         "NFL": 24,
-        "NBA": 1
+        "NBA": 1,
+        "WorldCup": 1
       },
       "peak_date": "2026-02-08",
       "peak_posts": 7,
@@ -635,7 +644,7 @@
       "peak_date": "2026-06-29",
       "peak_posts": 5,
       "observed_start": "2026-06-29",
-      "observed_end": "2026-07-13"
+      "observed_end": "2026-07-12"
     },
     {
       "id": "bwf_wc_2026",

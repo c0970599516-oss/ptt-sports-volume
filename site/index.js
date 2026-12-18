@@ -411,7 +411,13 @@
     const r = [];
     if (est.fetch_requests) r.push(["事前估算：列表頁請求數", fmt(est.fetch_requests)], ["事前估算：耗時", `${est.fetch_hours} 小時（實測 ${est.measured_sec_per_request} 秒/請求）`], ["事前估算：下載量", `${est.fetch_megabytes} MB`]);
     if (est.plan_requests) r.push(["估算階段本身（二分搜尋頁碼）", `${est.plan_requests} 次請求、${est.plan_wall_seconds} 秒`]);
-    for (const [k, v] of Object.entries(runs)) r.push([`實際 ${k}`, `${fmt(v.requests)} 次請求、${(v.wall_seconds / 60).toFixed(1)} 分、重試 ${v.retries}、失敗 ${v.errors}、${(v.bytes / 1e6).toFixed(1)} MB`]);
+    for (const a of (D.cost && D.cost.estimate_addons) || []) r.push([`補估（${a.boards.join("、")}）`, `估算 ${a.plan_requests} 次請求；擷取約 ${fmt(a.fetch_requests)} 頁、${a.fetch_hours} 小時、${a.fetch_megabytes} MB`]);
+    const NAMES = { plan: "估算階段", fetch: "擷取列表頁", verify: "查證文章頁" };
+    for (const [k, v] of Object.entries(runs)) {
+      const n = (v.passes || []).length;
+      const parts = n > 1 ? `（分 ${n} 次：${v.passes.map((p) => fmt(p.requests)).join(" + ")}）` : "";
+      r.push([`實際：${NAMES[k] || k}`, `${fmt(v.requests)} 次請求${parts}、${(v.wall_seconds / 60).toFixed(1)} 分、重試 ${v.retries}、失敗 ${v.errors}、${(v.bytes / 1e6).toFixed(1)} MB`]);
+    }
     $("#cost-box").innerHTML = r.length ? kv(r) : `<p class="muted">尚無擷取紀錄。</p>`;
     const v = D.verify;
     $("#verify-box").innerHTML = v ? kv([
@@ -424,11 +430,11 @@
     ]) + `<p class="muted">推噓數不一致的 3 篇都是文字轉播／賽程串：列表頁分數偏低，所以爆文數是保守下限。逐篇明細與原因：<a href="docs/查證紀錄.md">docs/查證紀錄.md</a></p>` : `<p class="muted">尚未執行查證。</p>`;
     const a = D.audit;
     $("#audit-box").innerHTML = a ? kv([
-      ["抽查樣本", `${a.sample} 篇（有標註 ${a.tagged_checked}、事件期間未標註 ${a.untagged_checked}）`],
+      ["抽查樣本（全看板，最近通過的一輪）", `${a.sample} 篇（有標註 ${a.tagged_checked}、事件期間未標註 ${a.untagged_checked}）`],
       ["標註精確率", pct(a.precision, 1)],
       ["事件期間漏標率", pct(a.miss_rate, 1)],
       ["驗收門檻", "精確率 ≥ 90%、漏標率 ≤ 15%"],
-    ]) + (Array.isArray(a.rounds) ? `<ul class="muted">${a.rounds.map((r) => `<li>第 ${r.round} 輪（規則 v${r.rules_version}，種子 ${r.seed}）：精確率 ${pct(r.precision, 1)}、漏標率 ${pct(r.miss_rate, 1)} → ${r.passed ? "通過" : "未過，依 Subagent 建議修改規則後換種子重抽"}</li>`).join("")}</ul>` : "") : `<p class="muted">尚未抽查。</p>`;
+    ]) + (a.football_limitation ? `<p class="muted">足球（WorldCup 板）：${a.football_limitation}</p>` : "") + (Array.isArray(a.rounds) ? `<ul class="muted">${a.rounds.map((r) => `<li>第 ${r.round} 輪（${r.scope ? r.scope + "，" : "全看板，"}規則 v${r.rules_version}${r.seed ? "，種子 " + r.seed : ""}，${r.sample} 篇）：精確率 ${pct(r.precision, 1)}${r.miss_rate == null ? "" : "、漏標率 " + pct(r.miss_rate, 1)} → ${r.passed === null || r.passed === undefined ? (r.note || "只驗收規則變動") : r.passed ? "通過" : "未過，依 Subagent 建議修改規則後換種子重抽"}</li>`).join("")}</ul>` : "") : `<p class="muted">尚未抽查。</p>`;
     const q = D.quality.boards || {};
     const tot = Object.values(q).reduce((s, x) => ({ del: s.del + x.deleted, all: s.all + x.posts_in_range, mm: s.mm + x.mmdd_mismatch, miss: s.miss + (x.missing_pages || 0) }), { del: 0, all: 0, mm: 0, miss: 0 });
     $("#quality-box").innerHTML = kv([

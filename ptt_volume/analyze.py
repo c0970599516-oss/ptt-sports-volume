@@ -30,7 +30,9 @@ SITE_DATA = Path(os.environ.get("PTT_SITE_DATA", ROOT / "site" / "data.json"))
 SEASON_MONTHS = {
     "Baseball": [3, 4, 5, 6, 7, 8, 9, 10], "MLB": [3, 4, 5, 6, 7, 8, 9, 10],
     "NBA": [10, 11, 12, 1, 2, 3, 4, 5, 6], "basketballTW": [10, 11, 12, 1, 2, 3, 4, 5, 6],
-    "WorldCup": [8, 9, 10, 11, 12, 1, 2, 3, 4, 5], "NFL": [9, 10, 11, 12, 1, 2],
+    "NFL": [9, 10, 11, 12, 1, 2],
+    # WorldCup（足球綜合板）討論集中在世界盃等大賽，不跟歐洲聯賽季節走 → 視為賽會驅動、不分季內外
+    "WorldCup": None,
     "Badminton": None, "Tennis": None, "Volleyball": None, "TableTennis": None,
     "Golf": None, "Olympics_ISG": None,
 }
@@ -248,11 +250,20 @@ def main():
     runs = []
     if (LOG_DIR / "runs.jsonl").exists():
         runs = [json.loads(x) for x in (LOG_DIR / "runs.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
-    cost = {"estimate": plan.get("estimate"), "runs": {}}
-    for r in runs:  # 每種 run 取「實際有發請求」的最後一次
-        if r.get("requests"):
-            cost["runs"][r["run"]] = {k: r.get(k) for k in ("requests", "retries", "errors", "wall_seconds", "bytes",
-                                                         "avg_latency_ms", "sec_per_request", "cache_hits", "finished_at")}
+    cost = {"estimate": plan.get("estimate"), "estimate_addons": plan.get("estimate_addons", []), "runs": {}}
+    for r in runs:  # 每種 run 把「實際有發請求」的各次執行加總（例如主擷取＋之後補抓的看板）
+        if not r.get("requests"):
+            continue
+        c = cost["runs"].setdefault(r["run"], {"requests": 0, "retries": 0, "errors": 0, "wall_seconds": 0.0,
+                                               "bytes": 0, "passes": [], "finished_at": None})
+        for k in ("requests", "retries", "errors", "bytes"):
+            c[k] += int(r.get(k) or 0)
+        c["wall_seconds"] = round(c["wall_seconds"] + float(r.get("wall_seconds") or 0), 1)
+        c["passes"].append({"requests": r["requests"], "wall_seconds": r.get("wall_seconds"),
+                            "finished_at": r.get("finished_at")})
+        c["finished_at"] = r.get("finished_at")
+    for c in cost["runs"].values():
+        c["sec_per_request"] = round(c["wall_seconds"] / c["requests"], 2) if c["requests"] else None
     costs_path = DATA_DIR / "cost_summary.json"
     if cost["runs"]:
         costs_path.write_text(json.dumps(cost, ensure_ascii=False, indent=2), encoding="utf-8")

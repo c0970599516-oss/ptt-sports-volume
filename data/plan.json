@@ -47,8 +47,15 @@
       "pages": 826
     },
     {
-      "board": "Soccer",
-      "available": false
+      "board": "WorldCup",
+      "url_name": "WorldCup",
+      "available": true,
+      "latest": 1716,
+      "first": 1586,
+      "last": 1716,
+      "fetch_from": 1585,
+      "fetch_to": 1716,
+      "pages": 132
     },
     {
       "board": "Badminton",
@@ -138,5 +145,21 @@
     "fetch_megabytes": 189.3,
     "delay": 1.0,
     "jitter": 0.5
-  }
+  },
+  "estimate_addons": [
+    {
+      "plan_requests": 18,
+      "plan_wall_seconds": 23.0,
+      "measured_sec_per_request": 1.28,
+      "avg_latency_ms": 813.2,
+      "fetch_requests": 132,
+      "fetch_hours": 0.05,
+      "fetch_megabytes": 3.1,
+      "delay": 1.0,
+      "jitter": 0.5,
+      "boards": [
+        "WorldCup"
+      ]
+    }
+  ]
 }
