@@ -10,6 +10,7 @@ PTT 運動看板聲量地圖：分析 12 個 PTT 運動看板在 2024-11-01 ～ 
 - 事件標註 Skill：`.claude/skills/ptt-event-tagging/`（`SKILL.md` 說明＋`rules.json` 唯一規則來源）
 - 成果網頁：根目錄 `index.html` + `site/`（GitHub Pages 從 main 根目錄發布，`.nojekyll` 不可刪）
 - GitHub：<https://github.com/c0970599516-oss/ptt-sports-volume>（公開）。**每次修改都要 commit 並 push**，網頁資料重建後也要推。
+- 繳交包：`bash make_submission.sh` 把 PRD、CLAUDE.md、Skill（SKILL.md＋rules.json）打包成 `downloads/submission.zip`，網頁「下載」區提供下載。**這幾份檔案有改就要重跑，再 commit 並 push**。
 
 文件、程式註解、使用者訊息皆使用繁體中文。
 

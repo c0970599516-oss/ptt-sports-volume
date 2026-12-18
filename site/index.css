@@ -147,3 +147,9 @@ details.table-view summary { cursor: pointer; color: var(--text-secondary); font
   .card { padding: 18px 16px; }
   .bbs-nav { margin-left: 0; }
 }
+
+/* 下載繳交資料 */
+.dl-btn { display: inline-block; font-family: var(--mono); font-size: 13.5px; padding: 5px 12px; border: 1px solid var(--ptt-cyan); border-radius: 8px; text-decoration: none; }
+.dl-btn:hover, .dl-btn:focus-visible { background: var(--ptt-cyan); color: var(--surface-1); }
+.dl-main { font-size: 15px; padding: 8px 16px; }
+.dl-table td:first-child { color: var(--text-secondary); }

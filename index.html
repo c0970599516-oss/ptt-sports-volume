@@ -16,7 +16,7 @@
     <span class="bbs-title">批踢踢實業坊 › 運動版群</span>
     <nav class="bbs-nav" aria-label="章節">
       <a href="#brief">情報摘要</a><a href="#boards">看板列表</a><a href="#trend">聲量走勢</a>
-      <a href="#season">季節性</a><a href="#events">國際賽事</a><a href="#spikes">異常高峰</a><a href="#method">方法與查證</a>
+      <a href="#season">季節性</a><a href="#events">國際賽事</a><a href="#spikes">異常高峰</a><a href="#method">方法與查證</a><a href="#download">下載</a>
     </nav>
   </div>
 </header>
@@ -165,6 +165,18 @@
       <li>研究期間只有兩年，每個月份只出現 2–3 次，季節性結論容易受單一賽事影響（例如 2026 年 2 月同時有冬奧與農曆春節）。</li>
     </ul>
     <p class="links">交付文件：<a href="docs/PRD_PTT運動看板聲量地圖.md">PRD 規劃書</a> · <a href="CLAUDE.md">CLAUDE.md</a> · <a href=".claude/skills/ptt-event-tagging/SKILL.md">事件標註 Skill</a> · <a href="docs/查證紀錄.md">查證紀錄</a> · <a href="https://github.com/c0970599516-oss/ptt-sports-volume">GitHub 原始碼</a></p>
+  </section>
+  <section id="download" class="card download">
+    <h2>下載繳交資料</h2>
+    <p class="muted">課程要求的三份文件：PRD、CLAUDE.md、事件標註 Skill。可以一次下載 zip，也可以個別下載。</p>
+    <p><a class="dl-btn dl-main" href="downloads/submission.zip" download="PTT運動看板聲量地圖_繳交資料.zip">⬇ 一次下載全部（zip）</a></p>
+    <table class="kvtable dl-table">
+      <tr><td>PRD 需求規格</td><td><a class="dl-btn" href="docs/PRD_PTT運動看板聲量地圖.md" download>PRD_PTT運動看板聲量地圖.md</a></td></tr>
+      <tr><td>CLAUDE.md（專案說明）</td><td><a class="dl-btn" href="CLAUDE.md" download>CLAUDE.md</a></td></tr>
+      <tr><td>事件標註 Skill：說明</td><td><a class="dl-btn" href=".claude/skills/ptt-event-tagging/SKILL.md" download>SKILL.md</a></td></tr>
+      <tr><td>事件標註 Skill：規則</td><td><a class="dl-btn" href=".claude/skills/ptt-event-tagging/rules.json" download>rules.json</a></td></tr>
+    </table>
+    <p class="muted">Skill 要放在專案的 <code>.claude/skills/ptt-event-tagging/</code> 底下，Claude Code 才會載入。在 GitHub 上瀏覽：<a href="https://github.com/c0970599516-oss/ptt-sports-volume/tree/main/.claude/skills/ptt-event-tagging">Skill 資料夾</a> · <a href="https://github.com/c0970599516-oss/ptt-sports-volume/blob/main/docs/PRD_PTT%E9%81%8B%E5%8B%95%E7%9C%8B%E6%9D%BF%E8%81%B2%E9%87%8F%E5%9C%B0%E5%9C%96.md">PRD</a> · <a href="https://github.com/c0970599516-oss/ptt-sports-volume/blob/main/CLAUDE.md">CLAUDE.md</a></p>
   </section>
 </main>
 <footer class="bbs-foot"><span id="foot-meta"></span></footer>

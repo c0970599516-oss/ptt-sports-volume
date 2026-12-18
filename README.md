@@ -29,3 +29,7 @@ bash run_pipeline.sh
 - 只收集列表頁的標題、發文時間、推噓數；不存內文與推文內容。
 - 帳號 ID 以 HMAC-SHA256（秘密鹽值只在本機）去識別化；公開檔不含作者欄；公告類標題遮蔽。
 - PTT robots.txt（快照在 [robots_snapshot/](robots_snapshot/)）允許一般爬蟲、`ai-train=no`，並封鎖 AI 代理；因此擷取由研究者本人執行，資料僅供課堂、非商業研究，不用於訓練模型。
+
+## 下載繳交資料
+
+PRD、CLAUDE.md、事件標註 Skill 打包在 [`downloads/submission.zip`](downloads/submission.zip)，也可以在[成果網頁](https://c0970599516-oss.github.io/ptt-sports-volume/#download)的「下載」區個別下載。修改這幾份檔案後，執行 `bash make_submission.sh` 重新打包。
