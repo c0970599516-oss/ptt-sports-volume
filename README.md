@@ -13,7 +13,7 @@ PTT 12 個運動看板（Baseball、NBA、WorldCup（足球綜合板）、Badmin
 | Skill：事件標註規則 | [.claude/skills/ptt-event-tagging/SKILL.md](.claude/skills/ptt-event-tagging/SKILL.md)（規則 [rules.json](.claude/skills/ptt-event-tagging/rules.json)） |
 | 必做查證紀錄 | [docs/查證紀錄.md](docs/查證紀錄.md) |
 | 10 分鐘報告簡報 | [downloads/PTT運動看板聲量地圖_簡報.pdf](downloads/PTT運動看板聲量地圖_簡報.pdf)（14 頁 PDF） |
-| 10 分鐘報告講稿 | 搭配簡報：[docs/10分鐘報告講稿.md](docs/10分鐘報告講稿.md)；邊操作網頁邊講：[docs/網頁導覽講稿.md](docs/網頁導覽講稿.md) |
+| 10 分鐘報告講稿 | 搭配簡報：[PDF](downloads/講稿_搭配簡報.pdf)／[Markdown](docs/10分鐘報告講稿.md)；邊操作網頁邊講：[PDF](downloads/講稿_網頁導覽.pdf)／[Markdown](docs/網頁導覽講稿.md)。改講稿後執行 `bash make_script_pdfs.sh` 重新產生 PDF |
 | 彙整資料 | [data/processed/](data/processed/)（排行、月資料、事件影響、品質報告、公開版明細） |
 
 ## 重跑
