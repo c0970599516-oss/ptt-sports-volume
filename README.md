@@ -12,6 +12,7 @@ PTT 12 個運動看板（Baseball、NBA、WorldCup（足球綜合板）、Badmin
 | 專案說明 CLAUDE.md | [CLAUDE.md](CLAUDE.md) |
 | Skill：事件標註規則 | [.claude/skills/ptt-event-tagging/SKILL.md](.claude/skills/ptt-event-tagging/SKILL.md)（規則 [rules.json](.claude/skills/ptt-event-tagging/rules.json)） |
 | 必做查證紀錄 | [docs/查證紀錄.md](docs/查證紀錄.md) |
+| 10 分鐘報告講稿 | [docs/10分鐘報告講稿.md](docs/10分鐘報告講稿.md) |
 | 彙整資料 | [data/processed/](data/processed/)（排行、月資料、事件影響、品質報告、公開版明細） |
 
 ## 重跑
